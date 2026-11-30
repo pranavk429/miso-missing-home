@@ -23,7 +23,7 @@ No AI-generated images are used. The cat artwork and CatTools assets were suppli
 
 ## Content and safety
 
-- No trackers, crypto miners, pop-ups, malware or third-party runtime requests.
+- No trackers, crypto miners, pop-ups, malware or third-party runtime requests. The optional lost mailbox uses our own Cloudflare Worker + KV.
 - Audio never autoplays. Paper sound plays only after a click, and the footer toggle mutes it.
 - The page is kind to the visitor: it explains the miss and always offers a visible way home.
 - No gory, hateful or explicit content.

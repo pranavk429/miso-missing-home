@@ -17,7 +17,7 @@ Use this for the haX.baby workspace form. Keep it short; the page does the rest.
 
 **The interaction:** Three crumpled notes float on the page. Each one has a memory under the ink — a fish, a warm spot by the door, the key. Open a note, rub the ink away, and Miso remembers a fragment. Find all three and the two of you go home together. The notes are optional: a visible home/back escape sits on the first screen, and a larger “you don't have to play to leave” section waits below.
 
-**How it was built:** Plain HTML/CSS/ES modules and a tiny Node preview server. The crumpled paper is a WebGL2 engine adapted from Mattoel's CrumpledPaper Reveal; the eraser is a Canvas 2D scratch-off with a keyboard reveal. The cat artwork is CatTools / supplied GIFs cleaned to animated WebP, with a static WebP hero for slow connections. A service worker precaches the shell, artwork, paper engine and audio so the 404 survives offline. Everything is self-hosted; there are no third-party runtime requests or trackers.
+**How it was built:** Plain HTML/CSS/ES modules and a tiny Node preview server. The crumpled paper is a WebGL2 engine adapted from Mattoel's CrumpledPaper Reveal; the eraser is a Canvas 2D scratch-off with a keyboard reveal. The cat artwork is CatTools / supplied GIFs cleaned to animated WebP, with a static WebP hero for slow connections. A service worker precaches the shell, artwork, paper engine and audio so the 404 survives offline. Everything is self-hosted; there are no third-party runtime requests or trackers. The optional mailbox uses our own Cloudflare Worker + KV.
 
 ## The 404 verification
 
@@ -46,7 +46,7 @@ Every generated change was reviewed and tested by the team. No AI-generated imag
 - Works offline — service worker + cached 404; still returns 404 when offline.
 - A secret for the curious — click the 404 stamp five times.
 - Lost in three languages — Spanish, Hindi and Japanese “lost?” routes home in the exit section.
-- Guestbook of the lost — not implemented (would need real persistence; no fake shared guestbook).
+- Guestbook of the lost — the lost mailbox on the cottage roof, backed by Cloudflare KV. Short notes are shared with the next visitor.
 
 ## 60-second walkthrough script (optional)
 

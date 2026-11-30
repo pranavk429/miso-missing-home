@@ -152,8 +152,45 @@
         <button class="footer-link" type="button" id="credits-button">credits, AI &amp; offline</button>
       </span>
     </p>
-    <p class="footer-fine">Crumpled paper engine adapted from Mattoel's free CrumpledPaper Reveal. Eraser interaction inspired by Ann Nguyen's Overthinking. CatTools asset pack. Lovely Jackie by UICreative (personal-use license). Paper SFX by Liecio / Pixabay. No trackers. No external runtime requests. <span id="offline-status">Offline copy: warming up…</span></p>
+    <p class="footer-fine">Crumpled paper engine adapted from Mattoel's free CrumpledPaper Reveal. Eraser interaction inspired by Ann Nguyen's Overthinking. CatTools asset pack. Lovely Jackie by UICreative (personal-use license). Paper SFX by Liecio / Pixabay. No trackers. No third-party runtime requests; the mailbox talks only to our own Cloudflare Worker. <span id="offline-status">Offline copy: warming up…</span></p>
   </footer>
+
+  <button class="roof-mailbox" id="mailbox-button" type="button" aria-haspopup="dialog" aria-controls="mailbox-dialog" aria-label="Open the lost mailbox and leave a note for the next person">
+    <span class="mailbox-sign" aria-hidden="true">leave a note</span>
+    <svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
+      <path d="M30 44v12M23 56h14" fill="none" stroke="#592a35" stroke-width="3" stroke-linecap="round" />
+      <path d="M12 28c0-9 6-15 15-15h10c9 0 15 6 15 15v14H12Z" fill="#b87579" stroke="#592a35" stroke-width="3" stroke-linejoin="round" />
+      <path d="M8 42h48v6H8Z" fill="#93575e" stroke="#592a35" stroke-width="3" stroke-linejoin="round" />
+      <path d="M20 33h20" stroke="#592a35" stroke-width="3" stroke-linecap="round" />
+      <path d="M50 20V9h7v11" fill="#ffdf8a" stroke="#592a35" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M10 18c7-8 14-11 22-11s15 3 22 11" fill="none" stroke="#f8c9ba" stroke-width="2.5" stroke-linecap="round" opacity=".8" />
+    </svg>
+  </button>
+
+  <dialog class="mailbox-dialog" id="mailbox-dialog" aria-labelledby="mailbox-title">
+    <div class="mailbox-inner">
+      <button class="mailbox-close" type="button" id="mailbox-close" aria-label="Close the lost mailbox">×</button>
+      <p class="stamp">THE LOST MAILBOX</p>
+      <h2 id="mailbox-title">a note for the next person who gets lost.</h2>
+      <p class="mailbox-lede">Which paper is the way home? Leave one short line for whoever lands here next. Keep it kind.</p>
+      <div class="mailbox-notes" id="mailbox-notes" aria-live="polite">
+        <p class="mailbox-loading">opening the mailbox…</p>
+      </div>
+      <form class="mailbox-form" id="mailbox-form">
+        <div class="mailbox-fields">
+          <label class="sr-only" for="mailbox-name">Your name (optional)</label>
+          <input id="mailbox-name" name="name" maxlength="24" placeholder="your name (optional)" autocomplete="nickname" />
+          <label class="sr-only" for="mailbox-message">Your note for the next lost person</label>
+          <textarea id="mailbox-message" name="message" maxlength="140" rows="3" required placeholder="which paper should the next person trust?"></textarea>
+        </div>
+        <div class="mailbox-form-row">
+          <span class="mailbox-count" id="mailbox-count">0 / 140</span>
+          <button class="button button-primary" type="submit" id="mailbox-submit">leave it in the mailbox</button>
+        </div>
+        <p class="mailbox-status" id="mailbox-status" role="status"></p>
+      </form>
+    </div>
+  </dialog>
 
   <div class="note-lightbox" id="note-lightbox" hidden>
     <div class="note-lightbox-scrim" data-reader-close></div>

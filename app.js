@@ -51,7 +51,20 @@ const el = {
   creditsButton: $("#credits-button"),
   creditsClose: $("#credits-close"),
   soundToggle: $("#sound-toggle"),
+  mailboxButton: $("#mailbox-button"),
+  mailboxDialog: $("#mailbox-dialog"),
+  mailboxClose: $("#mailbox-close"),
+  mailboxNotes: $("#mailbox-notes"),
+  mailboxForm: $("#mailbox-form"),
+  mailboxName: $("#mailbox-name"),
+  mailboxMessage: $("#mailbox-message"),
+  mailboxCount: $("#mailbox-count"),
+  mailboxSubmit: $("#mailbox-submit"),
+  mailboxStatus: $("#mailbox-status"),
 };
+
+const MAILBOX_API = "https://miso-guestbook.pranav-builds.workers.dev/notes";
+const mailboxState = { notes: [], loaded: false, loading: null };
 
 // The cleaned cutouts share a 480×400 canvas, so swapping poses never jumps.
 // WebP is preferred by the cat module; the GIF/PNG names remain as fallbacks.
@@ -819,6 +832,123 @@ async function bootModules() {
   document.body.dataset.ready = "true";
 }
 
+// ---------- the lost mailbox ----------
+function mailboxDate(iso) {
+  try {
+    return new Intl.DateTimeFormat("en", { day: "numeric", month: "short" }).format(new Date(iso));
+  } catch {
+    return "";
+  }
+}
+
+function renderMailbox(notes) {
+  if (!el.mailboxNotes) return;
+  el.mailboxNotes.replaceChildren();
+  if (!notes.length) {
+    const empty = document.createElement("p");
+    empty.className = "mailbox-empty";
+    empty.textContent = "the mailbox is empty. be the first.";
+    el.mailboxNotes.append(empty);
+    return;
+  }
+  for (const note of notes.slice(0, 6)) {
+    const item = document.createElement("p");
+    item.className = "mailbox-note";
+    item.textContent = note.message;
+    const meta = document.createElement("b");
+    meta.textContent = `${note.name || "someone lost"}${note.at ? " · " + mailboxDate(note.at) : ""}`;
+    item.append(meta);
+    el.mailboxNotes.append(item);
+  }
+}
+
+function loadMailbox() {
+  if (mailboxState.loading) return mailboxState.loading;
+  if (mailboxState.loaded) return Promise.resolve();
+  if (!navigator.onLine) {
+    if (el.mailboxStatus) el.mailboxStatus.textContent = "the mailbox needs the internet. the rest of the page still works offline.";
+    if (el.mailboxSubmit) el.mailboxSubmit.disabled = true;
+    return Promise.resolve();
+  }
+  mailboxState.loading = fetch(MAILBOX_API, { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`mailbox ${response.status}`);
+      return response.json();
+    })
+    .then((data) => {
+      mailboxState.notes = Array.isArray(data.notes) ? data.notes : [];
+      mailboxState.loaded = true;
+      renderMailbox(mailboxState.notes);
+    })
+    .catch(() => {
+      if (el.mailboxNotes) {
+        el.mailboxNotes.innerHTML = '<p class="mailbox-empty">the mailbox is asleep. try again in a moment.</p>';
+      }
+    })
+    .finally(() => {
+      mailboxState.loading = null;
+    });
+  return mailboxState.loading;
+}
+
+function openMailbox() {
+  if (!el.mailboxDialog) return;
+  if (typeof el.mailboxDialog.showModal === "function") el.mailboxDialog.showModal();
+  else el.mailboxDialog.setAttribute("open", "");
+  loadMailbox();
+}
+
+async function submitMailbox(event) {
+  event.preventDefault();
+  if (!el.mailboxMessage || !el.mailboxSubmit) return;
+  const message = el.mailboxMessage.value.trim();
+  if (!message) {
+    if (el.mailboxStatus) el.mailboxStatus.textContent = "write a note first.";
+    el.mailboxMessage.focus();
+    return;
+  }
+  if (!navigator.onLine) {
+    if (el.mailboxStatus) el.mailboxStatus.textContent = "the mailbox needs the internet for this part.";
+    return;
+  }
+  el.mailboxSubmit.disabled = true;
+  if (el.mailboxStatus) el.mailboxStatus.textContent = "posting your note…";
+  try {
+    const response = await fetch(MAILBOX_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: el.mailboxName?.value.trim() || "", message }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "the mailbox did not take it.");
+    if (data.note) mailboxState.notes.unshift(data.note);
+    mailboxState.loaded = true;
+    renderMailbox(mailboxState.notes);
+    el.mailboxForm.reset();
+    if (el.mailboxCount) el.mailboxCount.textContent = "0 / 140";
+    if (el.mailboxStatus) el.mailboxStatus.textContent = "your note is in the mailbox. thank you.";
+  } catch (error) {
+    if (el.mailboxStatus) el.mailboxStatus.textContent = error.message || "the mailbox is asleep. try again.";
+  } finally {
+    el.mailboxSubmit.disabled = false;
+  }
+}
+
+function wireMailbox() {
+  el.mailboxButton?.addEventListener("click", openMailbox);
+  el.mailboxClose?.addEventListener("click", () => el.mailboxDialog?.close());
+  el.mailboxDialog?.addEventListener("click", (event) => {
+    if (event.target === el.mailboxDialog) el.mailboxDialog.close();
+  });
+  el.mailboxMessage?.addEventListener("input", () => {
+    if (el.mailboxCount) el.mailboxCount.textContent = `${el.mailboxMessage.value.length} / 140`;
+  });
+  el.mailboxForm?.addEventListener("submit", submitMailbox);
+  window.addEventListener("online", () => {
+    if (el.mailboxSubmit) el.mailboxSubmit.disabled = false;
+  });
+}
+
 // ---------- the small secret ----------
 function wireSecret() {
   if (!el.secretStamp || !el.secretNote) return;
@@ -899,6 +1029,7 @@ function init() {
   wireCredits();
   wireOffline();
   wireSecret();
+  wireMailbox();
   el.scratchReveal?.addEventListener("click", () => {
     if (!activeNote) return;
     const entry = scratchInstances.get(activeNote);

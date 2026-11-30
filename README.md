@@ -57,6 +57,17 @@ npx wrangler pages deploy dist --project-name=miso-missing-home-pages
 
 `build.sh` copies only the files the site uses into `dist/` and minifies CSS/JS. The source stays readable in this repository.
 
+## The lost mailbox
+
+The cottage-roof mailbox is a small shared guestbook for the next lost person. It posts to the Worker in `guestbook/` (Cloudflare KV). Deploy it with:
+
+```bash
+cd guestbook
+npx wrangler deploy
+```
+
+The page calls it only when the mailbox is opened. Change `MAILBOX_API` in `app.js` if you fork the project. If the API is offline, the rest of the 404 still works.
+
 ## Offline
 
 After the first visit, `sw.js` precaches the page shell, fonts, cat artwork, paper engine and audio. Missing routes visited while offline are answered from the cached 404 with a 404 status. The footer shows the offline cache state.
@@ -89,7 +100,7 @@ Measured on a throttled Slow 3G profile with 4× CPU slowdown against the live s
 - Click the **404 · PAGE NOT FOUND** stamp five times for Miso's first draft.
 - A home-like broken URL (for example `/home`) gets a “that looks like the way home” hint.
 - The exit section offers home in English, Spanish, Hindi and Japanese.
-- No fake guestbook: leaving a note for the next visitor would need real shared persistence, so it is honestly omitted.
+- **The lost mailbox:** a shared guestbook on the cottage roof, backed by Cloudflare KV. Visitors can leave a short note for the next lost person. It is the one network request the page makes, only when the mailbox is opened.
 
 ## Credits
 
@@ -101,4 +112,4 @@ See [AI-DISCLOSURE.md](AI-DISCLOSURE.md) for the full tool and asset disclosure.
 - Lovely Jackie by UICreative / 1001fonts — free demo, personal non-commercial use; commercial use requires a license.
 - “CRUMPING PAPER” by Liecio via Pixabay (Pixabay Content License), trimmed to 1.18 s.
 
-No trackers. No third-party runtime requests.
+No trackers. No third-party runtime requests. The optional lost mailbox talks only to our own Cloudflare Worker (KV-backed guestbook).

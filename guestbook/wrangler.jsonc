@@ -1,0 +1,11 @@
+{
+  "name": "miso-guestbook",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-27",
+  "kv_namespaces": [
+    {
+      "binding": "MISO_NOTES",
+      "id": "050840ec6fb143f08cf3812e395ef049"
+    }
+  ]
+}
