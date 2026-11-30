@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Miso — cat state module</title>
+  <meta name="description" content="Standalone dev page for the Miso cat GIF state module." />
+  <link rel="icon" href="/assets/cattools/pixel-cat-head.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/src/miso.css" />
+  <style>
+    .dev-top {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 26px 0 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .dev-kicker {
+      margin: 0 0 10px;
+      display: inline-block;
+      padding: 5px 8px 4px;
+      border: 2px solid var(--wax);
+      color: var(--wax);
+      font: 400 10px/1 var(--type);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+    .dev-top h1 {
+      margin: 0;
+      font: 500 clamp(40px, 6vw, 64px)/0.95 var(--hand);
+      letter-spacing: -0.02em;
+    }
+    .dev-top h1 em { color: var(--wax); font-style: normal; }
+    .dev-top p {
+      margin: 10px 0 0;
+      max-width: 64ch;
+      color: var(--ink-soft);
+      font: 400 14px/1.55 var(--sans);
+    }
+    .dev-top code {
+      font: 500 12px/1.2 var(--type);
+      background: rgba(255, 249, 233, 0.7);
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+
+    .dev-main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 24px 0 70px;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+
+    /* ---------- stage: the shell-side paper frame ---------- */
+    .stage-card {
+      position: relative;
+      padding: clamp(18px, 3vw, 30px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent 26%),
+        var(--paper-white);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(89, 42, 53, 0.13);
+      transform: rotate(-0.6deg);
+    }
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      width: 104px;
+      height: 25px;
+      transform: translateX(-50%) rotate(2deg);
+      background: rgba(248, 201, 186, 0.82);
+      box-shadow: 0 1px 2px rgba(89, 42, 53, 0.12);
+    }
+    .stage-card::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(89, 42, 53, 0.12);
+      pointer-events: none;
+    }
+    .stage-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 10px;
+      font: 400 10px/1.2 var(--type);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(89, 42, 53, 0.55);
+    }
+    .stage-label span:last-child {
+      font: 500 15px/1 var(--hand);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--wax);
+    }
+
+    .stage-mount {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* The module deliberately has no paper frame; the shell adds it here. */
+    .stage-mount .miso-frame {
+      background:
+        radial-gradient(90% 70% at 50% 20%, #fff9e9 0%, #fff4d8 55%, #f6e3b8 100%);
+      border: 1px solid rgba(89, 42, 53, 0.2);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 10px 24px -18px rgba(89, 42, 53, 0.6);
+      border-radius: 2px;
+    }
+    .stage-card.is-wide .miso-frame {
+      --miso-aspect: 16 / 9;
+      --miso-fit: cover;
+    }
+    .stage-card.is-wide .miso-bubble {
+      font-size: 17px;
+    }
+
+    .stage-caption {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 0;
+      text-align: center;
+      font: 500 16px/1.15 var(--hand);
+      color: rgba(89, 42, 53, 0.62);
+    }
+
+    /* ---------- controls ---------- */
+    .controls {
+      display: grid;
+      gap: 14px;
+    }
+    .panel {
+      position: relative;
+      padding: 16px 16px 17px;
+      background: rgba(255, 249, 233, 0.72);
+      border: 1px solid rgba(89, 42, 53, 0.16);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    }
+    .panel h2 {
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 400 11px/1 var(--type);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .panel h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(89, 42, 53, 0.14);
+    }
+
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .state-btn {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 54px;
+      padding: 9px 11px 10px;
+      border: 1px solid rgba(89, 42, 53, 0.22);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+    }
+    .state-btn:hover {
+      background: var(--paper-white);
+      border-color: rgba(89, 42, 53, 0.42);
+      transform: translateY(-1px);
+    }
+    .state-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper-white);
+      box-shadow: 0 2px 0 #3f1c25;
+    }
+    .state-btn strong {
+      font: 600 13px/1.1 var(--sans);
+    }
+    .state-btn small {
+      font: 500 14px/1.1 var(--hand);
+      opacity: 0.72;
+    }
+    .state-btn[aria-pressed="true"] small { opacity: 0.8; }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .row .button {
+      min-height: 40px;
+      padding: 10px 13px;
+      font-size: 12px;
+    }
+    .mini-btn {
+      appearance: none;
+      min-height: 36px;
+      padding: 8px 11px;
+      border: 1px solid rgba(89, 42, 53, 0.26);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.34);
+      font: 600 11px/1 var(--sans);
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: var(--paper-white); }
+    .mini-btn:active { transform: translateY(1px); }
+
+    .say-output {
+      margin: 10px 0 0;
+      min-height: 2.3em;
+      padding: 8px 10px;
+      background: rgba(248, 201, 186, 0.2);
+      border-left: 3px solid var(--pink);
+      font: 500 17px/1.25 var(--hand);
+      color: var(--ink-soft);
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0 0;
+      font: 500 12px/1.2 var(--sans);
+      color: var(--ink-soft);
+    }
+    .field select {
+      font: 500 12px/1.2 var(--sans);
+      color: var(--ink);
+      background: var(--paper-white);
+      border: 1px solid rgba(89, 42, 53, 0.24);
+      border-radius: 3px;
+      padding: 7px 9px;
+      min-height: 36px;
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .range-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--wax);
+    }
+    .range-wrap output {
+      min-width: 74px;
+      font: 500 15px/1 var(--hand);
+      color: var(--wax);
+      text-align: right;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 5px 12px;
+      margin: 0;
+      font: 400 12px/1.35 var(--sans);
+    }
+    .status-grid dt { color: rgba(89, 42, 53, 0.55); }
+    .status-grid dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .log {
+      margin: 0;
+      max-height: 112px;
+      overflow: auto;
+      padding: 9px 10px;
+      background: rgba(89, 42, 53, 0.055);
+      border: 1px dashed rgba(89, 42, 53, 0.18);
+      font: 400 10.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+    }
+
+    .shelf {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 0 64px;
+      position: relative;
+      z-index: 1;
+    }
+    .shelf h2 {
+      margin: 0 0 12px;
+      font: 400 11px/1 var(--type);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .shelf figure {
+      margin: 0;
+      background: rgba(255, 249, 233, 0.6);
+      border: 1px solid rgba(89, 42, 53, 0.12);
+      padding: 8px;
+    }
+    .shelf img {
+      display: block;
+      width: 100%;
+      height: 104px;
+      object-fit: contain;
+      background:
+        radial-gradient(80% 70% at 50% 35%, #fff9e9, #f6e3b8);
+      border: 1px solid rgba(89, 42, 53, 0.1);
+    }
+    .shelf figcaption {
+      margin-top: 6px;
+      font: 500 14px/1.1 var(--hand);
+      color: var(--ink-soft);
+    }
+    .shelf figcaption span {
+      display: block;
+      font: 400 9px/1.3 var(--type);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(89, 42, 53, 0.48);
+    }
+
+    .note {
+      margin: 10px 0 0;
+      font: 400 12px/1.5 var(--sans);
+      color: rgba(89, 42, 53, 0.58);
+    }
+
+    @media (max-width: 920px) {
+      .dev-main { grid-template-columns: 1fr; }
+      .stage-card { max-width: 520px; margin: 0 auto; width: 100%; }
+      .shelf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .dev-top, .dev-main, .shelf { width: min(100% - 24px, 1120px); }
+      .state-grid { grid-template-columns: 1fr 1fr; }
+      .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-card { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage-card { transform: none; }
+      .state-btn, .mini-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dev-top">
+    <p class="dev-kicker">Module preview / dev only</p>
+    <h1>Miso, <em>in pieces</em></h1>
+    <p>
+      The cat module accepts six states and one speech line at a time. The paper frame,
+      torn edges and page copy belong to the shell — this page only decorates
+      <code>.miso-frame</code> the way the 404 page will.
+      <code>createMiso(container, { assetBase, states, onSpeak })</code> returns
+      <code>{ setState, say, setLoading, destroy, el }</code>.
+    </p>
+  </header>
+
+  <main class="dev-main">
+    <section class="stage-card" id="stage-card" aria-label="Miso preview">
+      <div class="stage-label">
+        <span>a very small lost-and-found</span>
+        <span id="frame-readout">square frame</span>
+      </div>
+      <div class="stage-mount" id="miso-mount"></div>
+      <p class="stage-caption">miso, probably.</p>
+    </section>
+
+    <section class="controls" aria-label="Cat module controls">
+      <div class="panel">
+        <h2>States</h2>
+        <div class="state-grid" id="state-grid">
+          <button class="state-btn" type="button" data-state="idle" aria-pressed="false">
+            <strong>idle</strong><small>sad sigh loop</small>
+          </button>
+          <button class="state-btn" type="button" data-state="curious" aria-pressed="false">
+            <strong>curious</strong><small>head tilt, one-shot</small>
+          </button>
+          <button class="state-btn" type="button" data-state="eating" aria-pressed="false">
+            <strong>eating</strong><small>fish feast, one-shot</small>
+          </button>
+          <button class="state-btn" type="button" data-state="sleeping" aria-pressed="false">
+            <strong>sleeping</strong><small>cozy dream loop</small>
+          </button>
+          <button class="state-btn" type="button" data-state="excited" aria-pressed="false">
+            <strong>excited</strong><small>room romp, one-shot</small>
+          </button>
+          <button class="state-btn" type="button" data-state="home" aria-pressed="false">
+            <strong>home</strong><small>doorway, one-shot</small>
+          </button>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+          <button class="mini-btn" type="button" id="replay-btn">Replay current</button>
+          <button class="mini-btn" type="button" id="broken-btn">Test broken asset</button>
+        </div>
+        <p class="note">A broken state must leave the previous cat and state in place.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Speech</h2>
+        <div class="row">
+          <button class="button button-primary" type="button" id="say-next">Say next line</button>
+          <button class="button button-ghost" type="button" id="say-clear">Clear bubble</button>
+        </div>
+        <p class="say-output" id="say-output" aria-live="off">No line yet.</p>
+        <p class="note">The bubble itself is the polite <code>aria-live</code> region; this output is only a dev mirror.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Home-o-meter</h2>
+        <div class="range-wrap">
+          <input id="loading-range" type="range" min="0" max="3" step="1" value="0" aria-label="Notes found" />
+          <output id="loading-output" for="loading-range">0 / 3</output>
+        </div>
+        <div class="field">
+          <label for="motion-select">Reduced motion</label>
+          <select id="motion-select">
+            <option value="auto" selected>Auto (media query)</option>
+            <option value="reduce">Force on (static PNGs)</option>
+            <option value="animate">Force off (animate)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="frame-select">Frame shape</label>
+          <select id="frame-select">
+            <option value="square" selected>Square (contain)</option>
+            <option value="wide">Wide 16:9 (cover)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Readout</h2>
+        <dl class="status-grid">
+          <dt>state</dt><dd id="state-readout">idle</dd>
+          <dt>wide</dt><dd id="wide-readout">false</dd>
+          <dt>reduced</dt><dd id="reduced-readout">false</dd>
+          <dt>loading</dt><dd id="loading-readout">0 / 3</dd>
+        </dl>
+        <pre class="log" id="log" aria-live="off"></pre>
+      </div>
+
+      <div class="panel">
+        <h2>Lifecycle</h2>
+        <div class="field">
+          <label for="format-select">Source format</label>
+          <select id="format-select">
+            <option value="webp" selected>WebP (default)</option>
+            <option value="gif">GIF fallback</option>
+          </select>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+          <button class="mini-btn" type="button" id="remount-btn">Destroy + remount</button>
+          <button class="mini-btn" type="button" id="hide-btn">Hide meter</button>
+        </div>
+        <p class="note">Remount preserves the current state, speech and meter. Destroy removes only the module DOM and its auto-injected CSS.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="shelf" aria-labelledby="shelf-title">
+    <h2 id="shelf-title">Static posters (reduced motion / loading / error fallback)</h2>
+    <div class="shelf-grid">
+      <figure>
+        <img src="/assets/cat/miso-sad.png" alt="Miso sitting sadly" width="480" height="400" loading="lazy" decoding="async" />
+        <figcaption>sad <span>idle poster</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/cat/miso-curious.png" alt="Miso looking curious" width="480" height="400" loading="lazy" decoding="async" />
+        <figcaption>curious <span>poster</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/cat/miso-eating.png" alt="Miso with a fish bone" width="480" height="400" loading="lazy" decoding="async" />
+        <figcaption>eating <span>poster</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/cat/miso-sleeping.png" alt="Miso asleep on a cushion" width="480" height="400" loading="lazy" decoding="async" />
+        <figcaption>sleeping <span>poster</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/cat/miso-excited.png" alt="Miso hopping excitedly" width="587" height="328" loading="lazy" decoding="async" />
+        <figcaption>excited <span>wide poster</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/cat/miso-home.png" alt="A hand and Miso at the open door" width="587" height="328" loading="lazy" decoding="async" />
+        <figcaption>home <span>wide poster</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <script type="module">
+    import { createMiso } from "../src/miso.js";
+
+    const mount = document.getElementById("miso-mount");
+    const stageCard = document.getElementById("stage-card");
+    const stateButtons = Array.from(document.querySelectorAll(".state-btn"));
+    const logEl = document.getElementById("log");
+    const sayOutput = document.getElementById("say-output");
+    const loadingRange = document.getElementById("loading-range");
+    const loadingOutput = document.getElementById("loading-output");
+    const motionSelect = document.getElementById("motion-select");
+    const frameSelect = document.getElementById("frame-select");
+    const formatSelect = document.getElementById("format-select");
+    const stateReadout = document.getElementById("state-readout");
+    const wideReadout = document.getElementById("wide-readout");
+    const reducedReadout = document.getElementById("reduced-readout");
+    const loadingReadout = document.getElementById("loading-readout");
+    const frameReadout = document.getElementById("frame-readout");
+
+    const LINES = {
+      idle: "I'm hungry, sleepy, and lost. Three notes. One of them has to be home.",
+      curious: "Oh! That one's crumpled. Go on — open it.",
+      eating: "Oh. That's a fish. I'm not going to cry. I'm just going to eat it very fast.",
+      sleeping: "Just five minutes. Okay. Five more.",
+      excited: "That's it. That's the door. You go first. No — together.",
+      home: "We can both go home now.",
+    };
+    const LINE_ORDER = ["idle", "curious", "eating", "sleeping", "excited", "home"];
+    const GIF_STATES = {
+      idle: "miso-sad.gif",
+      curious: "miso-curious.gif",
+      eating: "miso-eating.gif",
+      sleeping: "miso-sleeping.gif",
+      excited: "miso-excited.gif",
+      home: "miso-home.gif",
+    };
+    let sourceFormat = "webp";
+    let lineIndex = 0;
+    let lastLine = "";
+    let loadingValue = 0;
+    let showMeter = true;
+
+    function log(message) {
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const lines = `${time}  ${message}\n${logEl.textContent}`.split("\n").filter(Boolean).slice(0, 8);
+      logEl.textContent = lines.join("\n");
+    }
+
+    function syncPressed(name) {
+      for (const button of stateButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.state === name));
+      }
+      stateReadout.textContent = name;
+    }
+
+    function syncReadouts() {
+      if (!miso) return;
+      wideReadout.textContent = String(stageCard.classList.contains("is-wide"));
+      reducedReadout.textContent = String(miso.reducedMotion);
+      loadingReadout.textContent = `${loadingValue} / 3`;
+      loadingOutput.textContent = `${loadingValue} / 3`;
+      loadingRange.value = String(loadingValue);
+      frameReadout.textContent = stageCard.classList.contains("is-wide") ? "wide frame" : "square frame";
+    }
+
+    function statesForFormat() {
+      return sourceFormat === "gif"
+        ? { ...GIF_STATES, broken: "data:image/gif;base64,AAAA" }
+        : { broken: "data:image/gif;base64,AAAA" };
+    }
+
+    function makeMiso(initialState = "idle") {
+      return createMiso(mount, {
+        assetBase: "/assets/cat",
+        states: statesForFormat(),
+        initialState,
+        onStateChange(name, previous) {
+          syncPressed(name);
+          syncReadouts();
+          log(`state: ${previous} -> ${name}`);
+        },
+        onSpeak(text) {
+          sayOutput.textContent = text || "No line yet.";
+          log(`say: ${text ? JSON.stringify(text) : "(cleared)"}`);
+        },
+        onReducedMotionChange(value) {
+          reducedReadout.textContent = String(value);
+          log(`reduced motion (module): ${value}`);
+        },
+        onError(name, src) {
+          log(`error: ${name} failed (${src.slice(0, 42)}${src.length > 42 ? "…" : ""}); kept ${miso ? miso.state : "previous"}`);
+        },
+      });
+    }
+
+    let miso = makeMiso();
+    syncPressed(miso.state);
+    syncReadouts();
+
+    for (const button of stateButtons) {
+      button.addEventListener("click", () => {
+        const name = button.dataset.state;
+        const ok = miso.setState(name);
+        if (!ok) {
+          log(`state: unknown "${name}" ignored`);
+          return;
+        }
+        if (LINES[name]) {
+          lastLine = LINES[name];
+          miso.say(lastLine);
+        }
+        if (name === "home" || name === "excited") {
+          // The shell can widen the frame for the scene states.
+          stageCard.classList.add("is-wide");
+          frameSelect.value = "wide";
+        }
+        syncReadouts();
+      });
+    }
+
+    document.getElementById("replay-btn").addEventListener("click", () => {
+      const state = miso.state;
+      const ok = miso.setState(state);
+      log(ok ? `replay: ${state}` : `replay failed: ${state}`);
+    });
+
+    document.getElementById("broken-btn").addEventListener("click", () => {
+      log(`testing broken asset from ${miso.state}`);
+      miso.setState("broken");
+    });
+
+    document.getElementById("say-next").addEventListener("click", () => {
+      const state = LINE_ORDER[lineIndex % LINE_ORDER.length];
+      lineIndex += 1;
+      lastLine = LINES[state];
+      miso.say(lastLine);
+    });
+
+    document.getElementById("say-clear").addEventListener("click", () => {
+      lastLine = "";
+      miso.say("");
+    });
+
+    loadingRange.addEventListener("input", () => {
+      loadingValue = Number(loadingRange.value);
+      miso.setLoading(loadingValue);
+      loadingOutput.textContent = `${loadingValue} / 3`;
+      loadingReadout.textContent = `${loadingValue} / 3`;
+      log(`loading: ${loadingValue} / 3`);
+    });
+
+    motionSelect.addEventListener("change", () => {
+      const value = motionSelect.value;
+      const next = value === "auto" ? "auto" : value === "reduce";
+      miso.setReducedMotion(next);
+      syncReadouts();
+      log(`reduced motion: ${miso.reducedMotion} (${value})`);
+    });
+
+    frameSelect.addEventListener("change", () => {
+      const wide = frameSelect.value === "wide";
+      stageCard.classList.toggle("is-wide", wide);
+      syncReadouts();
+      log(`frame: ${wide ? "wide 16:9" : "square"}`);
+    });
+
+    document.getElementById("hide-btn").addEventListener("click", () => {
+      showMeter = !showMeter;
+      const meter = miso.el.querySelector(".miso-progress");
+      if (meter) meter.style.display = showMeter ? "" : "none";
+      log(`meter: ${showMeter ? "visible" : "hidden"}`);
+    });
+
+    function remount(reason = "manual") {
+      const state = miso.state;
+      const reduced = motionSelect.value;
+      miso.destroy();
+      mount.replaceChildren();
+      miso = makeMiso(state);
+      miso.setLoading(loadingValue);
+      if (lastLine) miso.say(lastLine);
+      miso.setReducedMotion(reduced === "auto" ? "auto" : reduced === "reduce");
+      if (!showMeter) {
+        const meter = miso.el.querySelector(".miso-progress");
+        if (meter) meter.style.display = "none";
+      }
+      syncPressed(state);
+      syncReadouts();
+      log(`remounted at "${state}" (${reason}, ${sourceFormat})`);
+    }
+
+    document.getElementById("remount-btn").addEventListener("click", () => {
+      remount("manual");
+    });
+
+    formatSelect.addEventListener("change", () => {
+      sourceFormat = formatSelect.value;
+      remount("source format");
+    });
+
+    log("module ready");
+  </script>
+</body>
+</html>

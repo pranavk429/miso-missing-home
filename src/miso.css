@@ -1,0 +1,155 @@
+/* ---------------------------------------------------------------
+   Miso — cat state module
+   Scoped to .miso. The shell owns the page, the frame decoration,
+   and the surrounding layout; this file only makes the module
+   usable on its own and exposes hooks for the shell to override.
+
+   Everything lives in @layer miso so any unlayered shell CSS wins,
+   regardless of load order. The shell can therefore style .miso-frame
+   (size, aspect, border, shadow, background) without !important.
+
+   Shell hooks:
+     --miso-aspect   aspect-ratio of .miso-frame (default 1 / 1)
+     --miso-fit      object-fit of the cat image (default contain)
+     --miso-gap      space between frame, bubble, meter
+   --------------------------------------------------------------- */
+
+@layer miso {
+
+.miso {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--miso-gap, 8px);
+  width: 100%;
+  min-width: 0;
+  color: var(--miso-ink, var(--ink, #592a35));
+  font-family: var(--hand, "Segoe Script", "Bradley Hand", cursive);
+  text-align: center;
+}
+
+/* The shell supplies the paper frame around this box. No background,
+   border, shadow, rotation, or page-level styling is imposed here. */
+.miso-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--miso-aspect, 1 / 1);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.miso-frame > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--miso-fit, contain);
+  object-position: center;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  image-rendering: auto;
+}
+
+.miso-frame > img[data-active="true"] {
+  opacity: 1;
+}
+
+.miso-poster {
+  z-index: 0;
+}
+
+.miso-gif {
+  z-index: 1;
+}
+
+/* A wide scene (excited / home) can be given a wide frame by the shell:
+     .miso[data-wide="true"] { --miso-aspect: 16 / 9; --miso-fit: cover; }
+   It is not forced here, so a square frame letterboxes rather than crops. */
+
+/* ---------------- speech ---------------- */
+
+.miso-bubble {
+  position: relative;
+  margin: 0;
+  max-width: min(34ch, 100%);
+  min-height: 2.7em;
+  padding: 7px 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--miso-bubble-bg, var(--paper-white, #fff9e9));
+  border: 1px solid rgba(89, 42, 53, 0.16);
+  border-radius: 13px 13px 13px 4px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 7px 18px -15px rgba(89, 42, 53, 0.55);
+  font: 500 19px/1.25 var(--hand, "Segoe Script", cursive);
+  overflow-wrap: anywhere;
+}
+
+.miso-bubble::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--miso-bubble-bg, var(--paper-white, #fff9e9));
+  border-left: 1px solid rgba(89, 42, 53, 0.16);
+  border-top: 1px solid rgba(89, 42, 53, 0.16);
+}
+
+/* Keep the live region present and in the accessibility tree while it is
+   empty, but do not draw a blank paper box. Min-height prevents a jump. */
+.miso-bubble[data-empty="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.miso-bubble[data-empty="true"]::before {
+  display: none;
+}
+
+/* ---------------- tiny home-o-meter ---------------- */
+
+.miso-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 10px;
+  margin: 0;
+}
+
+.miso-progress-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--wax, #b87579);
+  background: transparent;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.miso-progress-dot[data-on="true"] {
+  background: var(--wax, #b87579);
+}
+
+.miso[data-loading="3"] .miso-progress-dot {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miso-frame > img,
+  .miso-progress-dot {
+    transition: none;
+  }
+}
+
+} /* @layer miso */

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scratch note lab — Miso's Missing Home</title>
+  <meta name="description" content="Standalone demo of the reusable scratch-off ink note module: fish, moon, and key." />
+  <link rel="icon" href="/assets/cattools/pixel-cat-head.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/src/scratch-note.css" />
+  <style>
+    .lab-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 18px 0 54px;
+    }
+    .lab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(89, 42, 53, 0.16);
+    }
+    .lab-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font: 600 12px/1 var(--sans);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .lab-brand img { image-rendering: pixelated; }
+    .lab-chip {
+      display: inline-block;
+      padding: 6px 9px 5px;
+      border: 1.5px solid var(--wax);
+      color: var(--wax);
+      font: 400 10px/1 var(--type);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+    .lab-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: clamp(24px, 5vw, 64px);
+      align-items: end;
+      padding: 42px 0 34px;
+    }
+    .lab-eyebrow {
+      margin: 0 0 10px;
+      color: var(--wax);
+      font: 400 10px/1 var(--type);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .lab-intro h1 {
+      margin: 0;
+      font: 500 clamp(42px, 6vw, 72px)/0.92 var(--hand);
+      letter-spacing: -0.02em;
+    }
+    .lab-intro h1 em {
+      color: var(--wax);
+      font-style: normal;
+    }
+    .lab-lede {
+      margin: 16px 0 0;
+      max-width: 56ch;
+      color: var(--ink-soft);
+      font: 400 15px/1.6 var(--sans);
+    }
+    .lab-notes {
+      position: relative;
+      padding: 18px 20px 20px;
+      background: rgba(255, 249, 233, 0.56);
+      border: 1px solid rgba(89, 42, 53, 0.12);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+      transform: rotate(0.35deg);
+    }
+    .lab-notes::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -9px;
+      width: 76px;
+      height: 18px;
+      transform: translateX(-50%) rotate(-2deg);
+      background: rgba(248, 201, 186, 0.8);
+      box-shadow: 0 1px 2px rgba(89, 42, 53, 0.08);
+    }
+    .lab-notes h2 {
+      margin: 0 0 8px;
+      font: 500 22px/1 var(--hand);
+    }
+    .lab-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: lab;
+    }
+    .lab-list li {
+      position: relative;
+      padding: 7px 0 7px 28px;
+      color: var(--ink-soft);
+      font: 400 13px/1.45 var(--sans);
+      border-bottom: 1px dotted rgba(89, 42, 53, 0.16);
+      counter-increment: lab;
+    }
+    .lab-list li:last-child { border-bottom: 0; }
+    .lab-list li::before {
+      content: counter(lab);
+      position: absolute;
+      left: 0;
+      top: 8px;
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(184, 117, 121, 0.6);
+      border-radius: 50%;
+      color: var(--wax);
+      font: 400 9px/1 var(--type);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2.6vw, 30px);
+      align-items: start;
+      padding: 14px 0 6px;
+    }
+    .lab-panel {
+      min-width: 0;
+    }
+    .lab-meter {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 7px 12px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border: 1px dotted rgba(89, 42, 53, 0.22);
+      background: rgba(255, 249, 233, 0.54);
+      font: 400 10px/1.2 var(--type);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(89, 42, 53, 0.6);
+    }
+    .lab-meter progress {
+      grid-column: 1;
+      width: 100%;
+      height: 8px;
+      appearance: none;
+      border: 0;
+      background: rgba(89, 42, 53, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lab-meter progress::-webkit-progress-bar {
+      background: rgba(89, 42, 53, 0.1);
+      border-radius: 999px;
+    }
+    .lab-meter progress::-webkit-progress-value {
+      background: var(--wax);
+      border-radius: 999px;
+      transition: width 120ms linear;
+    }
+    .lab-meter progress::-moz-progress-bar {
+      background: var(--wax);
+      border-radius: 999px;
+    }
+    .lab-meter .lab-pct {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 34px;
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-meter .lab-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lab-state {
+      font: 500 15px/1 var(--hand);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink-soft);
+    }
+    .lab-state.is-done { color: var(--wax); }
+    .lab-reset {
+      appearance: none;
+      min-height: 28px;
+      padding: 4px 8px;
+      border: 1px solid rgba(89, 42, 53, 0.22);
+      background: rgba(255, 249, 233, 0.7);
+      border-radius: 2px;
+      color: var(--ink-soft);
+      font: 600 10px/1 var(--sans);
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+    .lab-reset:hover { background: var(--paper-white); border-color: rgba(89, 42, 53, 0.4); }
+    .lab-reset:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .lab-log-wrap {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .lab-log-card,
+    .lab-code {
+      padding: 16px 18px;
+      border: 1px solid rgba(89, 42, 53, 0.14);
+      background: rgba(255, 249, 233, 0.62);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset;
+    }
+    .lab-log-card h2,
+    .lab-code h2 {
+      margin: 0 0 10px;
+      font: 500 21px/1 var(--hand);
+    }
+    .lab-log {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      min-height: 82px;
+      font: 400 10.5px/1.65 var(--type);
+      color: var(--ink-soft);
+    }
+    .lab-log li { border-bottom: 1px dotted rgba(89, 42, 53, 0.13); padding: 3px 0; }
+    .lab-log li:last-child { border-bottom: 0; }
+    .lab-log .lab-t { color: rgba(89, 42, 53, 0.44); }
+    .lab-code pre {
+      margin: 0;
+      overflow-x: auto;
+      font: 400 11px/1.55 var(--type);
+      color: var(--ink-soft);
+      white-space: pre;
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 24px;
+    }
+    .lab-controls .paper-link { min-height: 40px; display: inline-flex; align-items: center; }
+    .lab-footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(89, 42, 53, 0.16);
+      font: 400 11px/1.5 var(--sans);
+      color: rgba(89, 42, 53, 0.55);
+    }
+    .lab-footer p { margin: 0; }
+    @media (max-width: 980px) {
+      .lab-intro { grid-template-columns: 1fr; align-items: start; padding-top: 30px; }
+      .lab-notes { max-width: 520px; }
+      .lab-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .lab-log-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .lab-shell { width: calc(100% - 24px); padding-top: 12px; }
+      .lab-top { flex-wrap: wrap; }
+      .lab-intro h1 { font-size: clamp(40px, 13vw, 56px); }
+      .lab-lede { font-size: 14px; }
+      .lab-grid { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lab-shell">
+    <header class="lab-top">
+      <a class="lab-brand" href="/">
+        <img src="/assets/cattools/pixel-cat-head.png" alt="" width="34" height="24" />
+        <span>CatTools</span>
+      </a>
+      <span class="lab-chip">module lab · scratch-note</span>
+    </header>
+
+    <main>
+      <section class="lab-intro" aria-labelledby="lab-title">
+        <div>
+          <p class="lab-eyebrow">Fish · moon · key — three notes, one mechanic</p>
+          <h1 id="lab-title">Rub the ink.<br /><em>Find the thing.</em></h1>
+          <p class="lab-lede">
+            The second half of each paper note. Drag the CatTools eraser (or your finger)
+            across the charcoal smudge until the illustration underneath comes through.
+            At 65% the note announces its find.
+          </p>
+        </div>
+        <aside class="lab-notes" aria-labelledby="how-title">
+          <h2 id="how-title">how to test it</h2>
+          <ol class="lab-list">
+            <li>Drag across the dark ink with a mouse. Watch the eraser cursor lead its rubber tip.</li>
+            <li>On a phone or emulation, rub with a finger. The cursor hides and the brush grows.</li>
+            <li>Tab to <strong>Reveal the ink</strong> and press Enter — the cover clears instantly.</li>
+            <li>Press <strong>new ink</strong> to restore the cover, or resize the window to test DPR.</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section class="lab-grid" id="notes-grid" aria-label="The three scratch notes">
+        <article class="lab-panel" data-panel="fish">
+          <div id="mount-fish"></div>
+          <div class="lab-meter">
+            <progress id="progress-fish" max="100" value="0" aria-label="Ink erased for the fish note"></progress>
+            <span class="lab-pct" id="pct-fish" aria-hidden="true">0%</span>
+            <div class="lab-row">
+              <span class="lab-state" id="state-fish">ink intact</span>
+              <button class="lab-reset" type="button" data-reset="fish">new ink</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lab-panel" data-panel="moon">
+          <div id="mount-moon"></div>
+          <div class="lab-meter">
+            <progress id="progress-moon" max="100" value="0" aria-label="Ink erased for the moon note"></progress>
+            <span class="lab-pct" id="pct-moon" aria-hidden="true">0%</span>
+            <div class="lab-row">
+              <span class="lab-state" id="state-moon">ink intact</span>
+              <button class="lab-reset" type="button" data-reset="moon">new ink</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lab-panel" data-panel="key">
+          <div id="mount-key"></div>
+          <div class="lab-meter">
+            <progress id="progress-key" max="100" value="0" aria-label="Ink erased for the key note"></progress>
+            <span class="lab-pct" id="pct-key" aria-hidden="true">0%</span>
+            <div class="lab-row">
+              <span class="lab-state" id="state-key">ink intact</span>
+              <button class="lab-reset" type="button" data-reset="key">new ink</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="lab-controls">
+        <button class="paper-link" type="button" id="reset-all">Reset all three</button>
+        <button class="paper-link" type="button" id="reveal-all">Reveal all (keyboard path)</button>
+        <a class="paper-link" href="/lost">See the full 404 page</a>
+      </div>
+
+      <section class="lab-log-wrap" aria-label="Demo output">
+        <div class="lab-log-card">
+          <h2>event log</h2>
+          <ul class="lab-log" id="log" aria-live="off">
+            <li><span class="lab-t">ready</span> · module demo mounted</li>
+          </ul>
+        </div>
+        <div class="lab-code">
+          <h2>api</h2>
+          <pre>import { createScratchNote }
+  from "/src/scratch-note.js";
+
+const scratch = createScratchNote(el, {
+  kind: "fish",
+  height: 190,
+  onProgress(p) {},
+  onReveal() {},
+  onSound(kind, amount) {}
+});
+
+scratch.el; // root element
+scratch.progress; // 0..1
+scratch.reset();
+scratch.reveal();
+scratch.destroy();</pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lab-footer">
+      <p>CatTools · scratch-note module demo · no third-party runtime requests.</p>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { createScratchNote } from "/src/scratch-note.js";
+
+    const notes = [
+      {
+        kind: "fish",
+        label: "Scratch the ink to find the snack",
+      },
+      {
+        kind: "moon",
+        label: "Scratch the ink to find a place to nap",
+      },
+      {
+        kind: "key",
+        label: "Scratch the ink to find the way home",
+      },
+    ];
+
+    const logEl = document.getElementById("log");
+    const instances = new Map();
+
+    function log(message) {
+      const li = document.createElement("li");
+      const time = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+      const stamp = document.createElement("span");
+      stamp.className = "lab-t";
+      stamp.textContent = time;
+      li.append(stamp, document.createTextNode(` · ${message}`));
+      logEl.prepend(li);
+      while (logEl.children.length > 7) logEl.lastElementChild.remove();
+    }
+
+    for (const entry of notes) {
+      const { kind } = entry;
+      const mount = document.getElementById(`mount-${kind}`);
+      const bar = document.getElementById(`progress-${kind}`);
+      const pct = document.getElementById(`pct-${kind}`);
+      const stateEl = document.getElementById(`state-${kind}`);
+
+      const scratch = createScratchNote(mount, {
+        kind,
+        label: entry.label,
+        height: 190,
+        onProgress(p) {
+          const rounded = Math.round(p * 100);
+          bar.value = rounded;
+          pct.textContent = `${rounded}%`;
+          if (p > 0.004 && !scratch._found) stateEl.textContent = p >= 0.65 ? "found it" : "rubbing…";
+        },
+        onReveal() {
+          scratch._found = true;
+          stateEl.textContent = "found it";
+          stateEl.classList.add("is-done");
+          log(`${kind} revealed at ~65% — live region says "You found a ${kind === "moon" ? "moon" : kind}."`);
+        },
+        onSound(kindName, amount) {
+          if (amount > 0.65) log(`crinkle · ${kindName} · amount ${amount.toFixed(2)}`);
+        },
+      });
+
+      scratch._found = false;
+      instances.set(kind, scratch);
+
+      const resetButton = document.querySelector(`[data-reset="${kind}"]`);
+      resetButton.addEventListener("click", () => {
+        scratch.reset();
+        scratch._found = false;
+        bar.value = 0;
+        pct.textContent = "0%";
+        stateEl.textContent = "ink intact";
+        stateEl.classList.remove("is-done");
+        log(`${kind} · fresh ink`);
+      });
+    }
+
+    document.getElementById("reset-all").addEventListener("click", () => {
+      for (const [kind, scratch] of instances) {
+        scratch.reset();
+        scratch._found = false;
+        document.getElementById(`progress-${kind}`).value = 0;
+        document.getElementById(`pct-${kind}`).textContent = "0%";
+        const stateEl = document.getElementById(`state-${kind}`);
+        stateEl.textContent = "ink intact";
+        stateEl.classList.remove("is-done");
+      }
+      log("all notes · fresh ink");
+    });
+
+    document.getElementById("reveal-all").addEventListener("click", () => {
+      for (const scratch of instances.values()) scratch.reveal();
+      log("all notes · revealed through the button path");
+    });
+
+    // Convenient for the lead's integration tests / screenshots.
+    window.scratchDemo = {
+      instances,
+      get progress() {
+        return Object.fromEntries(
+          [...instances].map(([kind, scratch]) => [kind, scratch.progress]),
+        );
+      },
+    };
+  </script>
+</body>
+</html>

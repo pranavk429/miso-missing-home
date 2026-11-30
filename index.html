@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>You're home — CatTools</title>
+  <meta name="description" content="Miso found her door. You found yours. The CatTools front desk is open." />
+  <link rel="icon" href="/assets/cattools/pixel-cat-head.png" />
+  <link rel="preload" href="/assets/fonts/lovely-jackie.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true">
+    <picture class="backdrop-layer backdrop-top">
+      <source media="(max-width: 760px)" srcset="/assets/background/blossom-home-mobile.webp" type="image/webp" />
+      <source media="(max-width: 760px)" srcset="/assets/background/blossom-home-mobile.png" />
+      <source srcset="/assets/background/blossom-home-desktop.webp" type="image/webp" />
+      <img src="/assets/background/blossom-home-desktop.png" alt="" width="1376" height="768" fetchpriority="low" decoding="async" />
+    </picture>
+    <picture class="backdrop-layer backdrop-bottom">
+      <source media="(max-width: 760px)" srcset="/assets/background/blossom-home-mobile.webp" type="image/webp" />
+      <source media="(max-width: 760px)" srcset="/assets/background/blossom-home-mobile.png" />
+      <source srcset="/assets/background/blossom-home-desktop.webp" type="image/webp" />
+      <img src="/assets/background/blossom-home-desktop.png" alt="" width="1376" height="768" decoding="async" />
+    </picture>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to the front desk</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CatTools home">
+      <img src="/assets/cattools/pixel-cat-head.png" alt="" width="40" height="28" />
+    </a>
+    <nav class="topnav" aria-label="Page controls">
+      <a class="paper-link" href="/lost">The 404</a>
+      <a class="skip-story" href="#credits">Credits &amp; AI</a>
+    </nav>
+  </header>
+
+  <main id="main" class="home-page">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-copy">
+        <p class="stamp stamp-wax">FRONT DESK · OPEN</p>
+        <h1 id="home-title">You're<br /><em>home.</em></h1>
+        <p class="home-lede">
+          Miso found her door. You found yours. The kettle is on, there is a fish
+          bone in the sink, and the little red door is finally quiet.
+        </p>
+        <p class="home-hand">“You go first. No — together.”</p>
+        <div class="brief-actions">
+          <a class="button button-primary" href="/lost">Visit the 404 again <span aria-hidden="true">→</span></a>
+          <a class="button button-ghost" href="#credits">Read the credits</a>
+        </div>
+        <div class="palette-strip" aria-label="CatTools palette">
+          <span class="chip" style="--chip:#fff1cb"><i></i>parcel paper</span>
+          <span class="chip" style="--chip:#f8c9ba"><i></i>apricot</span>
+          <span class="chip" style="--chip:#592a35"><i></i>strawberry ink</span>
+          <span class="chip" style="--chip:#b87579"><i></i>wax stamp</span>
+        </div>
+      </div>
+
+      <div class="home-photo">
+        <span class="tape tape-left" aria-hidden="true"></span>
+        <span class="tape tape-right" aria-hidden="true"></span>
+        <div class="home-photo-media">
+          <img
+            src="/assets/cat/miso-home.webp"
+            alt="A human hand opens the door and Miso the cat waves from home."
+            width="587"
+            height="328"
+            decoding="async"
+          />
+        </div>
+        <p class="home-photo-caption">Miso · home at last</p>
+        <span class="home-photo-heart" aria-hidden="true"><img src="/assets/cattools/heart.webp" alt="" /></span>
+        <span class="home-photo-stamp" aria-hidden="true">WELCOME HOME</span>
+      </div>
+    </section>
+
+    <section class="home-strip" aria-labelledby="strip-title">
+      <div class="home-strip-copy">
+        <p class="stamp">THE VERY SMALL LOST &amp; FOUND</p>
+        <h2 id="strip-title">A cat, a fish, a nap,<br /><em>and a door.</em></h2>
+        <p>
+          That's the whole business. If you get lost again, the Draft Room is
+          still open. Miso will put the kettle on. She only has one cup, but
+          she'll share.
+        </p>
+        <div class="brief-actions">
+          <a class="button button-primary" href="/lost">Back to the Draft Room</a>
+        </div>
+      </div>
+      <div class="home-strip-art">
+        <img class="garden-banner" src="/assets/cattools/garden-banner.webp" alt="Miso sleeping in a pink garden under sparkles." loading="lazy" decoding="async" width="1220" height="334" />
+        <span class="home-strip-paw" aria-hidden="true"><img src="/assets/cattools/paw.webp" alt="" loading="lazy" decoding="async" /></span>
+      </div>
+    </section>
+
+    <section class="home-shelf" aria-label="Small things on the front desk">
+      <figure class="shelf-card shelf-window">
+        <img src="/assets/cattools/cottage.webp" alt="A tiny pink cottage with a red roof." loading="lazy" decoding="async" width="440" height="390" />
+        <figcaption>the house with the little door</figcaption>
+      </figure>
+      <figure class="shelf-card shelf-miso">
+        <img src="/assets/cattools/cat-laptop.webp" alt="Miso the cat working at a tiny pink laptop." loading="lazy" decoding="async" width="700" height="561" />
+        <figcaption>employee of the month, 1% loaded</figcaption>
+      </figure>
+      <div class="shelf-note">
+        <p class="stamp">A NOTE FROM MISO</p>
+        <p class="shelf-hand">“Thank you for the fish. And the nap. And the door. I'll keep the light on.”</p>
+        <p class="shelf-sign">— Miso, CatTools</p>
+        <img class="shelf-strawberry" src="/assets/cattools/strawberry.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="credits">
+    <p class="footer-line">
+      <span>CatTools · a very small lost-and-found</span>
+      <span class="footer-icons" aria-hidden="true"><img src="/assets/cattools/icon-row.webp" alt="" /></span>
+      <span>a 404 story</span>
+    </p>
+    <p class="footer-fine">
+      Crumpled paper engine adapted from Mattoel's free CrumpledPaper Reveal.
+      Eraser interaction inspired by Ann Nguyen's Overthinking. CatTools asset
+      pack. Cat GIFs supplied for this project. Fonts: Lovely Jackie by UICreative
+      (free demo, personal non-commercial use).
+      No trackers, no third-party runtime requests. AI disclosure: Claude
+      (Anthropic) and ChatGPT (OpenAI) helped with concept, copy drafts, code
+      scaffolding and QA; GitHub Copilot suggested inline code; OpenCode
+      (DeepSeek) helped with deployment, performance and accessibility. Final
+      concept, copy and code reviewed and tested by the team.
+    </p>
+  </footer>
+
+  <script>
+    // A tiny welcome: the photo gives a little purr on hover/tap.
+    const photo = document.querySelector(".home-photo");
+    const heart = document.querySelector(".home-photo-heart");
+    if (photo && heart) {
+      const purr = () => {
+        heart.animate(
+          [
+            { transform: "scale(1) rotate(8deg)" },
+            { transform: "scale(1.35) rotate(-4deg)" },
+            { transform: "scale(1) rotate(8deg)" }
+          ],
+          { duration: 520, easing: "ease-out" }
+        );
+      };
+      photo.addEventListener("pointerenter", purr);
+      photo.addEventListener("click", purr);
+    }
+
+    // Warm the offline copy after the first paint.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

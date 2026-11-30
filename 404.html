@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 — You're lost too. Me too.</title>
+  <meta name="description" content="This page doesn't exist. You're lost, and so is Miso the cat. Open three crumpled notes and help her find the way home — or leave right now." />
+  <meta name="theme-color" content="#fbedcb" />
+  <link rel="icon" href="/assets/cattools/pixel-cat-head.png" />
+  <link rel="preload" href="/assets/fonts/lovely-jackie.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/cat/miso-sad-still.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/src/scratch-note.css" />
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true">
+    <picture class="backdrop-layer backdrop-top">
+      <source media="(max-width: 760px)" srcset="/assets/background/blossom-home-mobile.webp" type="image/webp" />
+      <source media="(max-width: 760px)" srcset="/assets/background/blossom-home-mobile.png" />
+      <source srcset="/assets/background/blossom-home-desktop.webp" type="image/webp" />
+      <img src="/assets/background/blossom-home-desktop.png" alt="" width="1376" height="768" fetchpriority="low" decoding="async" />
+    </picture>
+    <picture class="backdrop-layer backdrop-bottom">
+      <source media="(max-width: 760px)" srcset="/assets/background/blossom-home-mobile.webp" type="image/webp" />
+      <source media="(max-width: 760px)" srcset="/assets/background/blossom-home-mobile.png" />
+      <source srcset="/assets/background/blossom-home-desktop.webp" type="image/webp" />
+      <img src="/assets/background/blossom-home-desktop.png" alt="" width="1376" height="768" decoding="async" />
+    </picture>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to the story</a>
+
+  <main id="main" class="page">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-meta">
+        <p class="stamp stamp-wax">404 · PAGE NOT FOUND</p>
+        <p class="path-note">you asked for <code id="missing-path">/lost</code>. it isn't here.</p>
+      </div>
+
+      <h1 id="page-title">you're lost too.<br /><em>me too.</em></h1>
+      <p class="hero-lede">this page doesn't exist. but you're not the only one lost — can you help me find my home?</p>
+      <p class="hero-escape">
+        <span>or leave right now:</span>
+        <a href="/">home <span aria-hidden="true">→</span></a>
+        <button type="button" id="back-button-2">back</button>
+      </p>
+
+      <div class="hero-stage">
+        <div class="miso-portrait">
+          <div class="miso-media" id="miso-mount">
+            <img
+              class="miso-fallback"
+              src="/assets/cat/miso-sad-still.webp"
+              alt="Miso, a small cream cat, sitting quietly."
+              width="480"
+              height="400"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <div class="thought-cloud" role="group" aria-label="Miso's thought">
+          <span class="cloud-shape" aria-hidden="true">
+            <span class="cloud-lobe cloud-lobe-a"></span>
+            <span class="cloud-lobe cloud-lobe-b"></span>
+            <span class="cloud-lobe cloud-lobe-c"></span>
+            <span class="cloud-lobe cloud-lobe-d"></span>
+            <span class="cloud-lobe cloud-lobe-e"></span>
+            <span class="cloud-lobe cloud-lobe-f"></span>
+          </span>
+          <p class="miso-speech" id="miso-speech" aria-live="polite">i found three crumpled things. one of them feels like home. will you open them with me?</p>
+          <span class="thought-puffs" aria-hidden="true">
+            <i class="puff puff-3"></i>
+            <i class="puff puff-2"></i>
+            <i class="puff puff-1"></i>
+          </span>
+          <span class="thought-spark thought-spark-a" aria-hidden="true">✦</span>
+          <span class="thought-spark thought-spark-b" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-notes" id="notes" aria-labelledby="notes-title">
+      <div class="story-notes-head">
+        <p class="stamp" id="notes-title">THREE CRUMPLED THINGS</p>
+        <p class="notes-whisper">one of them is warm.</p>
+      </div>
+
+      <div class="note-deck" id="note-deck">
+        <button class="note-fallback" type="button" data-note="fish" aria-label="Open the first crumpled note">
+          <span class="ball ball-apricot" aria-hidden="true"></span>
+        </button>
+        <button class="note-fallback" type="button" data-note="moon" aria-label="Open the second crumpled note">
+          <span class="ball ball-paper" aria-hidden="true"></span>
+        </button>
+        <button class="note-fallback" type="button" data-note="key" aria-label="Open the third crumpled note">
+          <span class="ball ball-wax" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scratch-tray" id="scratch-tray" hidden>
+        <div class="scratch-head">
+          <span class="stamp" id="scratch-kicker">THE SMUDGE</span>
+          <p id="scratch-instruction">rub the ink. there's something underneath.</p>
+        </div>
+        <div class="scratch-mount" id="scratch-mount"></div>
+        <div class="scratch-actions">
+          <button class="button button-ghost" type="button" id="scratch-reveal">Reveal the ink</button>
+          <span class="scratch-found" id="scratch-found" hidden>found it!</span>
+        </div>
+      </div>
+
+      <div class="notes-finish" id="notes-finish" hidden>
+        <button class="button button-primary" type="button" id="go-home">
+          go home together <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="way-home" id="way-home" aria-labelledby="way-home-title">
+      <div class="way-home-copy">
+        <p class="stamp">THE WAY HOME IS ALWAYS OPEN</p>
+        <h2 id="way-home-title">you don't have to play<br /><em>to leave.</em></h2>
+        <p>This page really is missing — that's the whole problem. You can go back to the front desk, or retrace your steps. The notes are optional, and nobody is keeping score.</p>
+        <div class="way-home-actions">
+          <a class="button button-primary" href="/">home, right now <span aria-hidden="true">→</span></a>
+          <button class="button button-ghost" type="button" id="back-button">back the way you came</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-line">
+      <span>CatTools · a very small lost-and-found</span>
+      <span class="footer-icons" aria-hidden="true">
+        <img src="/assets/cattools/icon-row.webp" alt="" />
+      </span>
+      <span class="footer-controls">
+        <button class="footer-link" type="button" id="sound-toggle" aria-pressed="true">sound: on</button>
+        <button class="footer-link" type="button" id="credits-button">credits, AI &amp; offline</button>
+      </span>
+    </p>
+    <p class="footer-fine">Crumpled paper engine adapted from Mattoel's free CrumpledPaper Reveal. Eraser interaction inspired by Ann Nguyen's Overthinking. CatTools asset pack. Lovely Jackie by UICreative (personal-use license). Paper SFX by Liecio / Pixabay. No trackers. No external runtime requests. <span id="offline-status">Offline copy: warming up…</span></p>
+  </footer>
+
+  <div class="note-lightbox" id="note-lightbox" hidden>
+    <div class="note-lightbox-scrim" data-reader-close></div>
+    <div class="note-lightbox-card" role="dialog" aria-modal="true" aria-labelledby="note-reader-title">
+      <div class="note-reader">
+        <p class="stamp note-reader-title" id="note-reader-title">A CRUMPLED NOTE</p>
+        <div class="note-reader-stage" id="note-reader-stage"></div>
+        <p class="note-reader-hint">tap the paper again — or press <kbd>Esc</kbd> — to fold it back.</p>
+      </div>
+      <aside class="note-reader-side">
+        <div class="strawberry-frame" aria-hidden="true">
+          <svg class="strawberry-svg" viewBox="0 0 460 540" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <radialGradient id="sb-fill" cx="44%" cy="32%" r="72%">
+                <stop offset="0%" stop-color="#FFFDF8" />
+                <stop offset="56%" stop-color="#FFF7EA" />
+                <stop offset="86%" stop-color="#FDE3DC" />
+                <stop offset="100%" stop-color="#F8C9BA" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M230 52 C176 28 74 30 30 92 C6 138 4 252 12 368 C20 452 78 518 230 528 C382 518 440 452 448 368 C456 252 454 138 430 92 C386 30 284 28 230 52 Z"
+              fill="url(#sb-fill)"
+              stroke="#B87579"
+              stroke-width="3"
+              vector-effect="non-scaling-stroke"
+            />
+            <path
+              d="M230 64 C180 42 84 44 42 102 C18 144 16 250 24 362 C32 438 86 502 230 512 C374 502 428 438 436 362 C444 250 442 144 418 102 C376 44 280 42 230 64 Z"
+              fill="none"
+              stroke="#F4A7B9"
+              stroke-width="1.6"
+              stroke-dasharray="5 6"
+              stroke-linecap="round"
+              opacity="0.72"
+              vector-effect="non-scaling-stroke"
+            />
+            <g fill="#B87579" opacity="0.34">
+              <ellipse cx="76" cy="96" rx="2.6" ry="4.5" transform="rotate(-14 76 96)" />
+              <ellipse cx="384" cy="96" rx="2.6" ry="4.5" transform="rotate(14 384 96)" />
+              <ellipse cx="38" cy="200" rx="2.5" ry="4.5" transform="rotate(-6 38 200)" />
+              <ellipse cx="422" cy="200" rx="2.5" ry="4.5" transform="rotate(6 422 200)" />
+              <ellipse cx="38" cy="316" rx="2.5" ry="4.4" transform="rotate(6 38 316)" />
+              <ellipse cx="422" cy="316" rx="2.5" ry="4.4" transform="rotate(-6 422 316)" />
+              <ellipse cx="86" cy="456" rx="2.6" ry="4.2" transform="rotate(16 86 456)" />
+              <ellipse cx="374" cy="456" rx="2.6" ry="4.2" transform="rotate(-16 374 456)" />
+              <ellipse cx="230" cy="494" rx="2.6" ry="4.2" />
+            </g>
+          </svg>
+          <svg class="strawberry-calyx" viewBox="0 0 240 84" focusable="false">
+            <path d="M116 30 C116 14 126 5 138 7 C131 15 129 23 128 32 Z" fill="#7E9B6B" stroke="#592A35" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M120 34 C96 20 62 24 38 42 C60 45 78 44 94 38 C76 50 64 60 56 72 C80 62 98 51 112 41 C110 55 113 66 120 75 C127 66 130 55 128 41 C142 51 160 62 184 72 C176 60 164 50 146 38 C162 44 180 45 202 42 C178 24 144 20 120 34 Z" fill="#7E9B6B" stroke="#592A35" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M84 35 C98 31 110 32 118 36 M122 36 C132 32 144 31 156 35" fill="none" stroke="#FFF9E9" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+          </svg>
+        </div>
+        <div class="note-reader-side-inner">
+          <div class="note-reader-side-head">
+            <img src="/assets/cattools/pixel-cat-head.png" alt="" width="42" height="30" />
+            <div>
+              <p class="note-reader-kicker">MISO'S THOUGHT</p>
+              <p class="note-reader-speech" id="note-reader-speech">this one was in my pocket. rub the ink.</p>
+            </div>
+          </div>
+          <div class="note-reader-scratch" id="note-reader-scratch"></div>
+        </div>
+      </aside>
+      <button class="note-reader-close" type="button" id="reader-close" aria-label="Fold the note and close">×</button>
+    </div>
+  </div>
+
+  <div class="home-overlay" id="home-overlay" hidden>
+    <div class="home-scene" role="dialog" aria-modal="true" aria-labelledby="home-title">
+      <div class="home-media">
+        <img
+          id="home-gif"
+          src="/assets/cat/miso-home.webp"
+          alt="A human hand opens the door and Miso the cat is waiting at home."
+          width="587"
+          height="328"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="home-warm" aria-hidden="true"></span>
+      </div>
+      <div class="home-copy">
+        <p class="stamp">YOU'RE HOME</p>
+        <h2 id="home-title">you go first.<br /><em>no — together.</em></h2>
+        <p>Miso found her door. You found yours. Same little house, two happy endings.</p>
+        <div class="brief-actions">
+          <a class="button button-primary" href="/" id="home-now">home <span aria-hidden="true">→</span></a>
+          <button class="button button-ghost" type="button" id="home-stay">stay a little</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="credits-dialog" id="credits-dialog" aria-labelledby="credits-title">
+    <div class="credits-inner">
+      <button class="credits-close" type="button" id="credits-close" aria-label="Close credits">×</button>
+      <p class="stamp">CREDITS &amp; AI</p>
+      <h2 id="credits-title">Made with paper, pixels, and a little help.</h2>
+      <p><b>Crumpled paper:</b> adapted from the free <a href="https://mattoel.com/components/crumpledpaper-reveal" target="_blank" rel="noreferrer">CrumpledPaper Reveal</a> component by Matthias Ölschlegel (Mattoel). The wrapper, letter art, scratch interaction, and page are ours.</p>
+      <p><b>Eraser inspiration:</b> the eraser interaction was studied from <a href="https://www.bubbbly.com/overthinking" target="_blank" rel="noreferrer">Overthinking</a> by Ann Nguyen. No assets or code were copied.</p>
+      <p><b>Cat &amp; palette:</b> CatTools asset pack (parcel paper, apricot counter, strawberry ink, wax stamp). Cat GIFs supplied for this project.</p>
+      <p><b>Fonts:</b> Lovely Jackie by UICreative / 1001fonts (free demo is personal, non-commercial use only; commercial use requires a license from uicreative.net). Only Lovely Jackie ships; all other type falls back to the system.</p>
+      <p><b>Paper sound:</b> “CRUMPING PAPER” by Liecio, via Pixabay (Pixabay Content License). Trimmed to 1.18s to match the paper unfold; a reversed 1.18s cut plays when the note folds back.</p>
+      <p><b>AI disclosure:</b> Claude (Anthropic) and ChatGPT (OpenAI) helped with concept development, copy drafts, code scaffolding, asset cleanup and QA. GitHub Copilot suggested inline code. OpenCode (DeepSeek) helped with deployment, performance tuning and the accessibility pass. The final concept, voice, copy, interactions and code were assembled, reviewed and tested by the team. No AI-generated images are used.</p>
+      <p><b>Offline:</b> a service worker stores the page, its fonts and its artwork after your first visit. If the internet disappears, this 404 still works — cat, notes and all.</p>
+      <p><b>No trackers, no third-party runtime requests.</b> Sound only plays after a click, and the footer toggle mutes it.</p>
+      <a class="button button-primary" href="/">Back to the front desk</a>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-note">
+      <p><b>This page doesn't exist.</b> Miso's story needs JavaScript, but the way home doesn't.</p>
+      <p><a href="/">Go home →</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

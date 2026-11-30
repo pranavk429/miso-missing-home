@@ -1,0 +1,556 @@
+/* ==========================================================================
+   scratch-note.css — paper note + ink eraser
+   Prefix: .sn-*   Tokens fall back to the site's palette when present.
+   ========================================================================== */
+
+.sn-note {
+  --sn-paper: var(--paper, #fff1cb);
+  --sn-paper-deep: var(--paper-deep, #f6e3b8);
+  --sn-paper-white: var(--paper-white, #fff9e9);
+  --sn-apricot: var(--apricot, #f8c9ba);
+  --sn-ink: var(--ink, #592a35);
+  --sn-ink-soft: var(--ink-soft, #76424d);
+  --sn-wax: var(--wax, #b87579);
+  --sn-cream: var(--cream, #fff4d8);
+  --sn-pink: var(--pink, #f4a7b9);
+
+  position: relative;
+  width: 100%;
+  padding-top: 8px;
+  color: var(--sn-ink);
+  font-family: var(--display, "Lovely Jackie", "Segoe Script", cursive);
+  font-weight: 400;
+  filter:
+    drop-shadow(0 1px 0 rgba(89, 42, 53, 0.09))
+    drop-shadow(0 14px 22px rgba(89, 42, 53, 0.14))
+    drop-shadow(0 36px 52px rgba(89, 42, 53, 0.08));
+}
+
+.sn-note *,
+.sn-note *::before,
+.sn-note *::after {
+  box-sizing: border-box;
+}
+
+.sn-note,
+.sn-note .sn-stage {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Washi tape peeking over the torn edge. */
+.sn-tape {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: 102px;
+  height: 21px;
+  transform: translateX(-50%) rotate(-2.3deg);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0 7px,
+      rgba(255, 255, 255, 0) 7px 14px
+    ),
+    rgba(248, 201, 186, 0.86);
+  border-left: 1px solid rgba(89, 42, 53, 0.08);
+  border-right: 1px solid rgba(89, 42, 53, 0.08);
+  box-shadow: 0 1px 2px rgba(89, 42, 53, 0.13);
+  opacity: 0.92;
+  pointer-events: none;
+}
+.sn-tape::before,
+.sn-tape::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: inherit;
+  opacity: 0.8;
+}
+.sn-tape::before {
+  left: -2px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 45% 78%, 8% 66%, 48% 50%, 3% 38%, 44% 22%, 0 10%);
+}
+.sn-tape::after {
+  right: -2px;
+  clip-path: polygon(0 0, 0 100%, 100% 100%, 55% 78%, 92% 66%, 52% 50%, 97% 38%, 56% 22%, 100% 10%);
+}
+
+/* The paper itself. The outer clip is a hand-torn irregular edge. */
+.sn-card {
+  position: relative;
+  z-index: 1;
+  padding: 22px 20px 16px;
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, 0.6), transparent 55%),
+    linear-gradient(170deg, #fffdf6 0%, var(--sn-paper-white) 44%, #fff3d7 100%);
+  clip-path: polygon(
+    0.8% 2.4%, 4% 1.1%, 8.5% 2.2%, 13% 0.9%, 18% 2.1%, 24% 1%, 30% 2.2%,
+    36% 0.8%, 42% 2%, 48% 0.9%, 54% 2.2%, 61% 0.8%, 67% 2.1%, 73% 1%,
+    79% 2.2%, 85% 0.9%, 91% 2%, 96% 1.2%, 99.2% 3%,
+    98.4% 9%, 99.4% 15%, 98.6% 22%, 99.5% 29%, 98.7% 36%, 99.4% 43%,
+    98.5% 50%, 99.3% 57%, 98.6% 64%, 99.4% 71%, 98.5% 78%, 99.3% 85%,
+    98.7% 92%, 99.2% 97%,
+    95% 98.8%, 90% 97.6%, 84% 99%, 78% 97.8%, 72% 99.1%, 66% 97.7%,
+    60% 99.2%, 54% 98%, 48% 99.1%, 42% 97.8%, 36% 99.2%, 30% 97.9%,
+    24% 99.2%, 18% 97.8%, 12% 99.2%, 6% 97.9%, 1.2% 99%,
+    0.6% 92%, 1.4% 85%, 0.5% 77%, 1.3% 69%, 0.6% 61%, 1.4% 53%,
+    0.5% 45%, 1.3% 37%, 0.6% 29%, 1.4% 21%, 0.5% 13%, 0.7% 6%
+  );
+}
+
+.sn-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .16 0 0 0 0 .18 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.sn-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(90% 60% at 50% -10%, rgba(255, 255, 255, 0.5), transparent 60%);
+}
+
+.sn-head,
+.sn-foot,
+.sn-stage,
+.sn-live {
+  position: relative;
+  z-index: 1;
+}
+
+.sn-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 6px;
+  color: rgba(89, 42, 53, 0.62);
+  font-family: var(--display, "Lovely Jackie", "Segoe Script", cursive);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sn-kicker::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dotted rgba(89, 42, 53, 0.3);
+  transform: translateY(1px);
+}
+
+.sn-label {
+  max-width: 42ch;
+  margin: 0 0 12px;
+  color: var(--sn-ink);
+  font-family: var(--display, "Lovely Jackie", "Segoe Script", cursive);
+  font-size: clamp(19px, 4.1vw, 23px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.002em;
+  text-wrap: balance;
+}
+
+/* Stage: illustration + blurred pixel ink + particle fx + cursor. */
+.sn-stage {
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 18px;
+  background:
+    radial-gradient(85% 100% at 50% 0%, rgba(255, 255, 255, 0.52), transparent 70%),
+    linear-gradient(175deg, rgba(255, 249, 233, 0.85), rgba(255, 241, 203, 0.56));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(184, 117, 121, 0.24),
+    inset 0 8px 18px rgba(255, 255, 255, 0.34),
+    0 2px 10px -4px rgba(89, 42, 53, 0.14);
+  cursor: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  isolation: isolate;
+}
+
+.sn-art-wrap,
+.sn-art,
+.sn-ink,
+.sn-fx,
+.sn-fallback-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sn-art-wrap {
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.sn-art,
+.sn-ink {
+  touch-action: none;
+}
+.sn-ink {
+  z-index: 2;
+  border-radius: inherit;
+  transition: opacity 420ms ease;
+}
+.sn-fx {
+  z-index: 6;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sn-note.is-found .sn-ink {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sn-fallback-art {
+  display: none;
+  z-index: 1;
+  place-items: center;
+}
+.sn-fallback-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* The "rub here" frame, deliberately dotted like a stitch line. */
+.sn-dots {
+  position: absolute;
+  inset: 6px;
+  z-index: 3;
+  pointer-events: none;
+  border: 1.5px dashed rgba(255, 244, 216, 0.56);
+  border-radius: 13px;
+  filter: drop-shadow(0 0 1px rgba(89, 42, 53, 0.35));
+  opacity: 0.85;
+  transition: opacity 500ms ease;
+}
+
+.sn-rub {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  z-index: 4;
+  transform: translateX(-50%) rotate(-1deg);
+  padding: 3px 13px 4px;
+  border: 1px solid rgba(89, 42, 53, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 249, 233, 0.94);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 2px 6px rgba(89, 42, 53, 0.18);
+  color: var(--sn-ink);
+  font-family: var(--display, "Lovely Jackie", "Segoe Script", cursive);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: sn-rub-nudge 3.4s ease-in-out 1.1s infinite;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+@keyframes sn-rub-nudge {
+  0%, 100% { transform: translateX(-50%) rotate(-1deg) scale(1); opacity: 0.88; }
+  50% { transform: translateX(-50%) rotate(-0.3deg) scale(1.035); opacity: 1; }
+}
+
+.sn-note.is-started .sn-dots {
+  opacity: 0.24;
+}
+.sn-note.is-started .sn-rub,
+.sn-note.is-found .sn-dots {
+  opacity: 0;
+}
+.sn-note.is-started .sn-rub {
+  animation: none;
+}
+.sn-note.is-found .sn-rub {
+  animation: none;
+  transform: translateX(-50%) translateY(4px) rotate(-1deg) scale(0.96);
+}
+
+/* "found!" stamp. */
+.sn-found {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  z-index: 5;
+  padding: 5px 8px 4px;
+  transform: rotate(-5deg) scale(0.65);
+  border: 1.5px solid var(--sn-wax);
+  background: rgba(255, 249, 233, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+  color: var(--sn-wax);
+  font-family: var(--display, "Lovely Jackie", "Segoe Script", cursive);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease, transform 320ms cubic-bezier(0.2, 0.85, 0.25, 1.25);
+}
+.sn-note.is-found .sn-found {
+  opacity: 0.92;
+  transform: rotate(-5deg) scale(1);
+  animation: sn-found-pop 420ms cubic-bezier(0.2, 0.85, 0.25, 1.25) both;
+}
+@keyframes sn-found-pop {
+  0% { transform: rotate(-8deg) scale(0.55); opacity: 0; }
+  100% { transform: rotate(-5deg) scale(1); opacity: 0.92; }
+}
+
+/* Eraser cursor. The PNG's rubber tip is at the left centre. */
+.sn-eraser {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  width: 92px;
+  height: auto;
+  max-width: 34%;
+  transform: translate3d(-200px, -200px, 0) translate(-2px, -50%) rotate(-14deg);
+  transform-origin: 2px 50%;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 5px 5px rgba(89, 42, 53, 0.22));
+  transition: opacity 120ms ease;
+  will-change: transform;
+}
+.sn-eraser.is-on {
+  opacity: 1;
+}
+
+/* CSS-drawn stand-in if the PNG ever fails to load. Positioned by the
+   same CSS variables as the image. */
+.sn-css-eraser {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  width: 52px;
+  height: 30px;
+  border: 2px solid var(--sn-ink);
+  border-radius: 5px 13px 13px 5px;
+  background: linear-gradient(180deg, #f9c1b4, #e8958e 70%, #cf7b76);
+  box-shadow: 0 5px 6px rgba(89, 42, 53, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform:
+    translate3d(var(--sn-x, -200px), var(--sn-y, -200px), 0)
+    translate(-2px, -50%)
+    rotate(-14deg);
+  transform-origin: 2px 50%;
+}
+.sn-css-eraser::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: 15px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(180deg, #fffdf4, #f3ead7);
+  border-right: 1px solid rgba(89, 42, 53, 0.18);
+}
+.sn-note.no-eraser-image .sn-eraser {
+  display: none;
+}
+.sn-note.no-eraser-image.is-eraser-on .sn-css-eraser {
+  opacity: 1;
+}
+
+.sn-note.is-touch .sn-eraser,
+.sn-note.is-touch .sn-css-eraser {
+  display: none;
+}
+
+/* Footer. */
+.sn-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.sn-reveal {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sn-ink);
+  box-shadow: 0 3px 0 #3f1c25;
+  color: var(--sn-paper-white);
+  font-family: var(--hand, "Lovely Jackie", "Segoe Script", cursive);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 140ms ease, transform 100ms ease, box-shadow 100ms ease;
+}
+.sn-reveal:hover {
+  background: #6d3542;
+}
+.sn-reveal:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #3f1c25;
+}
+.sn-reveal:focus-visible {
+  outline: 2px solid var(--sn-wax);
+  outline-offset: 3px;
+}
+
+/* The hand is the interaction now. Keep a keyboard-only reveal available
+   without putting the button in the visual letter. */
+.sn-note .sn-reveal {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.sn-note .sn-reveal:focus-visible {
+  position: static !important;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 11px 17px;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sn-stamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  transform: rotate(-8deg);
+  border: 1.5px solid var(--sn-wax);
+  border-radius: 50%;
+  color: var(--sn-wax);
+  opacity: 0.86;
+}
+.sn-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.58;
+}
+.sn-stamp svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Screen-reader-only live region. */
+.sn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Canvas failure: show the illustration and the real button. */
+.sn-note.is-fallback .sn-ink,
+.sn-note.is-fallback .sn-dots,
+.sn-note.is-fallback .sn-rub,
+.sn-note.is-fallback .sn-eraser,
+.sn-note.is-fallback .sn-css-eraser {
+  display: none;
+}
+.sn-note.is-fallback .sn-fallback-art {
+  display: block;
+}
+.sn-note.is-fallback .sn-stage {
+  cursor: default;
+  touch-action: auto;
+  pointer-events: none;
+}
+
+/* Respect reduced motion with or without the shell's media query. */
+.sn-note.is-reduced .sn-rub,
+.sn-note.is-reduced .sn-found {
+  animation: none;
+}
+.sn-note.is-reduced .sn-eraser,
+.sn-note.is-reduced .sn-found,
+.sn-note.is-reduced .sn-dots,
+.sn-note.is-reduced .sn-rub {
+  transition-duration: 0.001ms;
+}
+
+@media (max-width: 440px) {
+  .sn-card {
+    padding: 20px 14px 13px;
+  }
+  .sn-label {
+    font-size: clamp(18px, 5vw, 21px);
+    margin-bottom: 10px;
+  }
+  .sn-kicker {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .sn-foot {
+    gap: 8px;
+    margin-top: 11px;
+  }
+  .sn-reveal {
+    flex: 1;
+    padding-inline: 13px;
+    font-size: 14px;
+  }
+  .sn-stamp {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-note *,
+  .sn-note *::before,
+  .sn-note *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
