@@ -33,8 +33,9 @@
   <main id="main" class="page">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-meta">
-        <p class="stamp stamp-wax">404 · PAGE NOT FOUND</p>
+        <button class="stamp stamp-wax stamp-button" type="button" id="secret-stamp">404 · PAGE NOT FOUND</button>
         <p class="path-note">you asked for <code id="missing-path">/lost</code>. it isn't here.</p>
+        <p class="path-hint" id="path-hint" hidden></p>
       </div>
 
       <h1 id="page-title">you're lost too.<br /><em>me too.</em></h1>
@@ -44,6 +45,7 @@
         <a href="/">home <span aria-hidden="true">→</span></a>
         <button type="button" id="back-button-2">back</button>
       </p>
+      <p class="secret-note" id="secret-note" hidden aria-live="polite">you found miso's first draft: <em>“i'm not lost. i'm just between pages.”</em></p>
 
       <div class="hero-stage">
         <div class="miso-portrait">
@@ -127,6 +129,13 @@
           <a class="button button-primary" href="/">home, right now <span aria-hidden="true">→</span></a>
           <button class="button button-ghost" type="button" id="back-button">back the way you came</button>
         </div>
+        <p class="way-home-langs">
+          <span lang="en">lost?</span>
+          <span lang="es">¿perdido?</span>
+          <span lang="hi">खो गए?</span>
+          <span lang="ja">迷子？</span>
+          <a href="/">home <span aria-hidden="true">→</span></a>
+        </p>
       </div>
     </section>
 
@@ -253,6 +262,7 @@
       <p><b>Paper sound:</b> “CRUMPING PAPER” by Liecio, via Pixabay (Pixabay Content License). Trimmed to 1.18s to match the paper unfold; a reversed 1.18s cut plays when the note folds back.</p>
       <p><b>AI disclosure:</b> Claude (Anthropic) and ChatGPT (OpenAI) helped with concept development, copy drafts, code scaffolding, asset cleanup and QA. GitHub Copilot suggested inline code. OpenCode (DeepSeek) helped with deployment, performance tuning and the accessibility pass. The final concept, voice, copy, interactions and code were assembled, reviewed and tested by the team. No AI-generated images are used.</p>
       <p><b>Offline:</b> a service worker stores the page, its fonts and its artwork after your first visit. If the internet disappears, this 404 still works — cat, notes and all.</p>
+      <p><b>Source &amp; full disclosure:</b> <a href="https://github.com/pranavk429/miso-missing-home" target="_blank" rel="noreferrer">github.com/pranavk429/miso-missing-home</a> · <a href="/AI-DISCLOSURE.md">AI-DISCLOSURE.md</a></p>
       <p><b>No trackers, no third-party runtime requests.</b> Sound only plays after a click, and the footer toggle mutes it.</p>
       <a class="button button-primary" href="/">Back to the front desk</a>
     </div>

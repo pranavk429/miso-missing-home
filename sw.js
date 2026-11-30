@@ -5,7 +5,7 @@
  * it is used. Offline navigations to unknown paths still answer with a 404.
  */
 
-const VERSION = "miso-404-v3";
+const VERSION = "miso-404-v5";
 
 const CORE = [
   "/",

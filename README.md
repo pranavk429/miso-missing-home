@@ -71,8 +71,9 @@ Test it: load the page once, switch DevTools → Network → Offline, then open 
 - Decorative CatTools PNGs converted to WebP and right-sized (eraser 236 KB → 4 KB, icon row 49 KB → 6 KB, favicon 29 KB → 9 KB).
 - One font ships (Lovely Jackie, subset). Arrows and stars use the system fallback.
 - `prefers-reduced-motion` is respected; the instructions do not depend on sound or animation.
+- A visible **Reveal it for me** button means the notes can be solved without dragging, on a keyboard or with reduced motion.
 
-Measured on a throttled Slow 3G profile with 4× CPU slowdown (Chromium): ~292 KB initial transfer, ~5 s first contentful paint, no JavaScript errors, and the 404 status verified.
+Measured on a throttled Slow 3G profile with 4× CPU slowdown against the live site: ~156 KB transfer, ~3.2 s largest contentful paint, ~4.3 s load, no JavaScript errors, and the 404 status verified. Cloudflare's Brotli compression does a lot of the rest.
 
 ## Accessibility
 
@@ -82,6 +83,13 @@ Measured on a throttled Slow 3G profile with 4× CPU slowdown (Chromium): ~292 K
 - Focus is trapped in the note reader and home dialog, and returned on close.
 - 360 px layout is single-column with no horizontal scroll; touch targets are at least 44 px.
 - `prefers-reduced-motion` swaps animation for static posters and instant transitions.
+
+## Small extras
+
+- Click the **404 · PAGE NOT FOUND** stamp five times for Miso's first draft.
+- A home-like broken URL (for example `/home`) gets a “that looks like the way home” hint.
+- The exit section offers home in English, Spanish, Hindi and Japanese.
+- No fake guestbook: leaving a note for the next visitor would need real shared persistence, so it is honestly omitted.
 
 ## Credits
 

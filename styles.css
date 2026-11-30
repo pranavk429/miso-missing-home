@@ -208,7 +208,7 @@ img { max-width: 100%; }
 .path-note {
   margin: 0;
   font: 400 17px/1.4 var(--display);
-  color: rgba(89, 42, 53, 0.72);
+  color: var(--ink-soft);
 }
 .path-note code {
   padding: 2px 7px 3px;
@@ -218,6 +218,33 @@ img { max-width: 100%; }
   color: var(--ink);
   word-break: break-all;
 }
+.stamp-button {
+  background: transparent;
+  cursor: pointer;
+}
+.stamp-button:hover { color: var(--wax-deep); border-color: var(--wax-deep); }
+.stamp-button:active { transform: rotate(-2deg) translateY(1px); }
+.path-hint {
+  margin: 0;
+  font: 400 15px/1.45 var(--display);
+  color: var(--wax-deep);
+}
+.path-hint a { text-decoration: underline; text-underline-offset: 3px; }
+.secret-note {
+  position: relative;
+  z-index: 2;
+  max-width: 40ch;
+  margin: 14px auto 0;
+  padding: 9px 14px;
+  border: 1px dashed rgba(184, 117, 121, 0.55);
+  background: rgba(255, 249, 233, 0.62);
+  color: var(--ink-soft);
+  font: 400 16px/1.4 var(--display);
+  transform: rotate(-1.2deg);
+  animation: secret-in 0.45s ease both;
+}
+.secret-note em { font-style: normal; color: var(--wax-deep); }
+@keyframes secret-in { from { opacity: 0; transform: translateY(6px) rotate(-1.2deg); } to { opacity: 1; transform: translateY(0) rotate(-1.2deg); } }
 .hero h1 {
   position: relative;
   z-index: 2;
@@ -252,7 +279,7 @@ img { max-width: 100%; }
   gap: 4px 14px;
   margin: 16px auto 0;
   font: 400 15px/1.4 var(--display);
-  color: rgba(89, 42, 53, 0.68);
+  color: var(--ink-soft);
 }
 .hero-escape span { font-size: 14px; }
 .hero-escape a,
@@ -365,6 +392,7 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .miso-media > .miso-fallback,
   .miso-media .miso-gif[data-state="idle"] { animation: none; }
+  .secret-note { animation: none; }
 }
 .miso-media[data-wide="true"] { aspect-ratio: 16 / 10; }
 .miso-media[data-wide="true"] .miso { --miso-aspect: 16 / 10; --miso-fit: cover; }
@@ -642,36 +670,29 @@ img { max-width: 100%; }
   border: 0;
   box-shadow: none;
 }
-.scratch-tray.has-module .scratch-head,
-.scratch-tray.has-module .scratch-actions {
+.scratch-tray.has-module .scratch-head {
   display: none;
+}
+.scratch-tray.has-module .scratch-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
 }
 .scratch-tray.has-module .scratch-mount { margin: 0; min-height: 0; }
 @keyframes tray-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .scratch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.scratch-head p { margin: 0; font: 400 19px/1.1 var(--display); color: rgba(89, 42, 53, 0.66); }
+.scratch-head p { margin: 0; font: 400 19px/1.1 var(--display); color: var(--ink-soft); }
 .scratch-mount {
   position: relative;
   min-height: 210px;
   margin: 14px 0 12px;
   display: grid; place-items: center;
 }
-.scratch-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.scratch-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+/* The hand is the main interaction, but this stays visible so a keyboard,
+   switch or reduced-motion visitor can solve the ink without dragging. */
 .scratch-actions #scratch-reveal {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-.scratch-actions #scratch-reveal:focus-visible {
-  position: static !important;
+  position: static;
   width: auto;
   height: auto;
   margin: 0;
@@ -681,6 +702,7 @@ img { max-width: 100%; }
   white-space: normal;
   opacity: 1;
   pointer-events: auto;
+  font-size: 15px;
 }
 .scratch-slot { width: 100%; display: grid; place-items: center; }
 .scratch-slot[hidden] { display: none; }
@@ -785,6 +807,22 @@ img { max-width: 100%; }
   gap: 10px;
   margin-top: 22px;
 }
+.way-home-langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  margin: 18px 0 0;
+  font: 400 14px/1.4 var(--display);
+  color: var(--ink-soft);
+}
+.way-home-langs a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-style: dashed;
+}
 #offline-status {
   display: inline-block;
   padding: 1px 6px;
@@ -874,7 +912,7 @@ body.is-offline #offline-status {
   font: 400 15px/1 var(--display); color: var(--ink-soft);
   text-decoration: underline; text-underline-offset: 3px;
 }
-.footer-fine { margin: 0; max-width: 86ch; font: 400 12.5px/1.5 var(--display); color: rgba(89, 42, 53, 0.56); }
+.footer-fine { margin: 0; max-width: 86ch; font: 400 13px/1.55 var(--display); color: var(--ink-soft); }
 
 /* ---------- note reader lightbox ---------- */
 .note-lightbox {

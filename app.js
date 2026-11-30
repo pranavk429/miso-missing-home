@@ -12,6 +12,9 @@ const isNarrow = () => window.matchMedia("(max-width: 700px)").matches;
 
 const el = {
   path: $("#missing-path"),
+  pathHint: $("#path-hint"),
+  secretStamp: $("#secret-stamp"),
+  secretNote: $("#secret-note"),
   misoMount: $("#miso-mount"),
   misoSpeech: $("#miso-speech"),
   goHome: $("#go-home"),
@@ -243,6 +246,10 @@ function handleReveal(id) {
   if (!notes[id] || found[id]) return;
   found[id] = true;
   if (el.scratchFound) el.scratchFound.hidden = false;
+  if (el.scratchReveal) {
+    el.scratchReveal.textContent = "Already found";
+    el.scratchReveal.disabled = true;
+  }
 
   if (allFound()) {
     finishStory();
@@ -418,7 +425,13 @@ function showScratch(id) {
   if (el.scratchFound) el.scratchFound.hidden = !found[id];
 
   if (scratchFactory) {
-    if (el.scratchReveal) el.scratchReveal.hidden = true;
+    // Keep a visible, non-drag way to solve the ink. The canvas reveal is the
+    // hand interaction; this button is the keyboard / assistive escape hatch.
+    if (el.scratchReveal) {
+      el.scratchReveal.hidden = false;
+      el.scratchReveal.textContent = found[id] ? "Already found" : "Reveal it for me";
+      el.scratchReveal.disabled = found[id];
+    }
     el.scratchTray.classList.add("has-module");
     if (!scratchInstances.size) el.scratchMount.innerHTML = "";
     let entry = scratchInstances.get(id);
@@ -762,6 +775,22 @@ async function bootModules() {
   document.body.dataset.ready = "true";
 }
 
+// ---------- the small secret ----------
+function wireSecret() {
+  if (!el.secretStamp || !el.secretNote) return;
+  let taps = 0;
+  el.secretStamp.addEventListener("click", () => {
+    taps += 1;
+    if (taps < 5) {
+      if (taps === 1) el.secretStamp.title = "keep going…";
+      return;
+    }
+    el.secretNote.hidden = false;
+    el.secretStamp.textContent = "YOU FOUND MISO";
+    el.secretStamp.title = "a very small draft, found in the wastebasket";
+  });
+}
+
 // ---------- offline ----------
 function wireOffline() {
   const status = $("#offline-status");
@@ -813,13 +842,19 @@ function wireDeckIntent() {
 }
 
 function init() {
-  if (el.path) el.path.textContent = safePath();
+  const path = safePath();
+  if (el.path) el.path.textContent = path;
+  if (el.pathHint && /(^|\/)(home|index|start|main|front-desk|welcome)(\/|$)/i.test(path)) {
+    el.pathHint.innerHTML = 'that looks like the way home. <a href="/">it is right here <span aria-hidden="true">→</span></a>';
+    el.pathHint.hidden = false;
+  }
   wireBack();
   wireHomeOverlay();
   wireReader();
   wireSound();
   wireCredits();
   wireOffline();
+  wireSecret();
   el.scratchReveal?.addEventListener("click", () => {
     if (!activeNote) return;
     const entry = scratchInstances.get(activeNote);
