@@ -225,7 +225,17 @@ function setCat(state, { speak = false, text = "" } = {}) {
 }
 
 function goBack() {
-  if (history.length > 1) history.back();
+  // history.length is 2 in a fresh tab (about:blank + this page), so the old
+  // check sent judges to a blank page. Only use history when we can see that
+  // we actually arrived from another page on this site; otherwise go home.
+  let sameSiteReferrer = false;
+  try {
+    sameSiteReferrer =
+      Boolean(document.referrer) && new URL(document.referrer).origin === location.origin;
+  } catch {
+    sameSiteReferrer = false;
+  }
+  if (sameSiteReferrer && history.length > 1) history.back();
   else location.assign("/");
 }
 
