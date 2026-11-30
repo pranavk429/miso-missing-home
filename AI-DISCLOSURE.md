@@ -2,12 +2,13 @@
 
 ## AI tools
 
-| Tool | What it helped with | What the team did |
-|---|---|---|
-| Claude (Anthropic) | Concept development, copy drafts, code scaffolding, review | Final concept, voice, copy, interactions and code reviewed and tested by the team |
-| ChatGPT (OpenAI) | Copy drafts, code snippets, asset cleanup, QA | Same — final decisions and testing by the team |
-| GitHub Copilot | Inline code suggestions | Suggestions reviewed before use |
-| OpenCode (DeepSeek) | Deployment, performance tuning, accessibility pass | Changes reviewed and verified by the team |
+| Who | What they did |
+|---|---|
+| The team | The idea, creative direction, world, story, character, copy voice, interaction concept, final decisions and testing |
+| DeepSeek V4.1 Flash via OpenCode | Execution: code, asset conversion, deployment, performance tuning and QA |
+| Gemini Hydrogen | Execution support: code, QA and copy checks |
+
+The creative direction and final decisions were not delegated to a model. Every generated change was reviewed and tested before it shipped.
 
 No AI-generated images are used. The cat artwork and CatTools assets were supplied for the project. The paper engine is adapted from an existing open-source component (credited below); the letter art, story, copy, page layout and interactions are original.
 

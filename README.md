@@ -2,8 +2,8 @@
 
 A 404 page for the [404 Hackathon](https://hax.baby/hack404) — one small cat, three crumpled notes, and a true HTTP 404.
 
-**Live:** https://miso-missing-home.pranav-builds.workers.dev
-**Home:** https://miso-missing-home.pranav-builds.workers.dev/
+**Live:** https://miso-missing-home-pages.pages.dev
+**Home:** https://miso-missing-home-pages.pages.dev/
 **World:** Cute / paper-craft
 
 ## The idea
@@ -42,17 +42,17 @@ curl -sI http://127.0.0.1:4175/ | head -1                              # HTTP/1.
 On the live host:
 
 ```bash
-curl -sI https://miso-missing-home.pranav-builds.workers.dev/ghost | head -1
-curl -sI https://miso-missing-home.pranav-builds.workers.dev/deep/lost/page | head -1
+curl -sI https://miso-missing-home-pages.pages.dev/ghost | head -1
+curl -sI https://miso-missing-home-pages.pages.dev/deep/lost/page | head -1
 ```
 
 ## Deployment
 
-The site is a static directory served by Cloudflare Workers static assets. `wrangler.jsonc` sets `not_found_handling: "404-page"`, so every unmatched shallow or nested route returns `dist/404.html` with a real 404 status — no SPA catch-all and no redirect to a 200 page. `_headers` sets long-lived caching for assets and security headers.
+The site is a static directory published on Cloudflare Pages. The output root contains `404.html`, so every unmatched shallow or nested route returns that page with a real 404 status — no SPA catch-all and no redirect to a 200 page. `_headers` sets long-lived caching for assets and security headers.
 
 ```bash
 ./build.sh
-npx wrangler deploy
+npx wrangler pages deploy dist --project-name=miso-missing-home-pages
 ```
 
 `build.sh` copies only the files the site uses into `dist/` and minifies CSS/JS. The source stays readable in this repository.

@@ -10,6 +10,17 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isNarrow = () => window.matchMedia("(max-width: 700px)").matches;
 
+// Keep the animated cat on normal connections, but do not make a slow phone
+// download/decode the 137 KB idle loop just to sit on the first screen.
+const connection =
+  navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+const slowConnection =
+  connection.saveData === true ||
+  /(^|-)2g$/.test(connection.effectiveType || "") ||
+  /(^|-)3g$/.test(connection.effectiveType || "") ||
+  (typeof connection.downlink === "number" && connection.downlink > 0 && connection.downlink < 1.5);
+const canAnimateIdle = !reduceMotion && !slowConnection;
+
 const el = {
   path: $("#missing-path"),
   pathHint: $("#path-hint"),
@@ -46,6 +57,7 @@ const el = {
 // WebP is preferred by the cat module; the GIF/PNG names remain as fallbacks.
 const originalGifs = {
   idle: "/assets/original/Sad Cat Sigh Loop Animation.gif",
+  idleAnimated: "/assets/original/Sad Cat Sigh Loop Animation.gif",
   curious: "/assets/cattools/cat-sitting.png",
   eating: "/assets/cattools/cat-sitting.png",
   sleeping: "/assets/cattools/cat-sleeping.png",
@@ -55,6 +67,7 @@ const originalGifs = {
 
 const cleanGifs = {
   idle: "/assets/cat/miso-sad-still.webp",
+  idleAnimated: "/assets/cat/miso-sad.webp",
   curious: "/assets/cat/miso-curious.webp",
   eating: "/assets/cat/miso-eating.webp",
   sleeping: "/assets/cat/miso-sleeping.webp",
@@ -222,6 +235,18 @@ function setCat(state, { speak = false, text = "" } = {}) {
   }
 
   if (speak && text) say(text);
+}
+
+function upgradeIdleToAnimation() {
+  if (!canAnimateIdle) return;
+  const run = () => {
+    // Never yank the cat out from under someone who is already playing.
+    if (!miso || reader.open || activeNote || found.fish || found.moon || found.key) return;
+    if (document.hidden) return;
+    setCat("idleAnimated");
+  };
+  if (document.readyState === "complete") window.setTimeout(run, 900);
+  else window.addEventListener("load", () => window.setTimeout(run, 900), { once: true });
 }
 
 function goBack() {
@@ -759,13 +784,21 @@ async function bootModules() {
         assetBase: "/assets/cat",
         states: {
           idle: "miso-sad-still.webp",
+          idleAnimated: "miso-sad.webp",
           curious: "miso-curious.webp",
           eating: "miso-eating.webp",
           sleeping: "miso-sleeping.webp",
           excited: "miso-excited.webp",
           home: "miso-home.webp",
         },
-        posters: { idle: "miso-sad-still.webp" },
+        posters: {
+          idle: "miso-sad-still.webp",
+          idleAnimated: "miso-sad.png",
+        },
+        alts: {
+          idle: "Miso, a small cream cat, sitting quietly.",
+          idleAnimated: "Miso, a small cream cat, sitting with a sad sigh.",
+        },
         reducedMotion: reduceMotion,
         onSpeak: (text) => {
           if (el.misoSpeech && text) el.misoSpeech.textContent = text;
@@ -773,6 +806,7 @@ async function bootModules() {
       });
       setCat("idle");
       say("i found three crumpled things. one of them feels like home. will you open them with me?");
+      upgradeIdleToAnimation();
     } catch (err) {
       console.warn("Miso module failed to mount", err);
     }

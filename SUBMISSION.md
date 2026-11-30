@@ -4,9 +4,9 @@ Use this for the haX.baby workspace form. Keep it short; the page does the rest.
 
 ## Live site
 
-- Home: https://miso-missing-home.pranav-builds.workers.dev/
-- 404 demo: https://miso-missing-home.pranav-builds.workers.dev/lost
-- Nested 404 demo: https://miso-missing-home.pranav-builds.workers.dev/deep/lost/page
+- Home: https://miso-missing-home-pages.pages.dev/
+- 404 demo: https://miso-missing-home-pages.pages.dev/lost
+- Nested 404 demo: https://miso-missing-home-pages.pages.dev/deep/lost/page
 - Repository: https://github.com/pranavk429/miso-missing-home
 
 ## Short project story
@@ -22,11 +22,11 @@ Use this for the haX.baby workspace form. Keep it short; the page does the rest.
 ## The 404 verification
 
 ```bash
-curl -sI https://miso-missing-home.pranav-builds.workers.dev/this-does-not-exist | head -1
+curl -sI https://miso-missing-home-pages.pages.dev/this-does-not-exist | head -1
 # HTTP/2 404
-curl -sI https://miso-missing-home.pranav-builds.workers.dev/a/b/c | head -1
+curl -sI https://miso-missing-home-pages.pages.dev/a/b/c | head -1
 # HTTP/2 404
-curl -sI https://miso-missing-home.pranav-builds.workers.dev/ | head -1
+curl -sI https://miso-missing-home-pages.pages.dev/ | head -1
 # HTTP/2 200
 ```
 
@@ -34,12 +34,10 @@ The custom page is the response body, not a redirect. `wrangler.jsonc` uses `not
 
 ## AI disclosure
 
-- Claude (Anthropic): concept, copy drafts, code scaffolding, review.
-- ChatGPT (OpenAI): copy drafts, code snippets, asset cleanup, QA.
-- GitHub Copilot: inline code suggestions.
-- OpenCode (DeepSeek): deployment, performance tuning, accessibility pass.
+- **The team:** the idea, creative direction, world, story, character, copy voice, interaction concept and final decisions.
+- **Execution:** DeepSeek V4.1 Flash via OpenCode and Gemini Hydrogen — code, asset conversion, deployment, performance tuning and QA.
 
-Final concept, voice, copy, interactions and code reviewed and tested by the team. No AI-generated images. Full asset credits are in `AI-DISCLOSURE.md` and in the in-page credits dialog.
+Every generated change was reviewed and tested by the team. No AI-generated images. Full asset credits are in `AI-DISCLOSURE.md` and in the in-page credits dialog.
 
 ## Optional side quests covered
 

@@ -1,12 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "miso-missing-home",
-  "compatibility_date": "2026-11-27",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+  "name": "miso-missing-home-pages",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-11-27"
 }

@@ -17,7 +17,7 @@ cp vendor/paper/assets/crumple.bin dist/vendor/paper/assets/
 
 # Only the artwork the page can actually request.
 cp assets/background/blossom-home-*.webp assets/background/blossom-home-*.png dist/assets/background/
-cp assets/cat/miso-*.webp dist/assets/cat/
+cp assets/cat/miso-*.webp assets/cat/miso-sad.png dist/assets/cat/
 cp assets/cat/cat-sitting.png assets/cat/cat-sleeping.png dist/assets/cat/ 2>/dev/null || true
 cp assets/cattools/pixel-cat-head.png assets/cattools/icon-row.webp \
    assets/cattools/eraser-standing.webp assets/cattools/bow-large.png \
